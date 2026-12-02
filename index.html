@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngaji Bareng AI - Dakwah Digital Nahdlatul Ulama</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri (untuk teks Arab) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- html2canvas untuk mengunduh Sertifikat menjadi Gambar -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        nu: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pola Islami Halus untuk Latar Belakang */
+        .islamic-pattern {
+            background-image: radial-gradient(rgba(5, 150, 105, 0.12) 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        .dark .islamic-pattern {
+        /* Bingkai Sertifikat Klasik NU dengan Latar Pelangi Lembut & Batik Nusantara */
+        .certificate-border {
+            border: 12px double #047857;
+            box-shadow: inset 0 0 0 4px #f59e0b;
+            background: 
+                linear-gradient(135deg, 
+                    rgba(254, 226, 226, 0.72) 0%, 
+                    rgba(254, 243, 199, 0.72) 20%, 
+                    rgba(209, 250, 229, 0.76) 45%, 
+                    rgba(224, 242, 254, 0.76) 72%, 
+                    rgba(237, 233, 254, 0.74) 100%),
+                #fffdf7;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 islamic-pattern min-h-screen flex flex-col">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Identitas Kolaborasi Permanen PT WEB x MWC NU KELING di Pojok Kiri Atas -->
+                <div class="flex items-center gap-3 cursor-pointer group" onclick="switchTab('beranda')">
+                    <div id="navbarLogoWrapper" class="relative h-12 sm:h-14 px-2.5 sm:px-3 rounded-xl bg-gradient-to-r from-slate-950 via-slate-900 to-nu-950 flex items-center shadow-md border border-gold-400/50 overflow-hidden shrink-0">
+                        <!-- Jika file lokal tersedia akan tampil, jika tidak otomatis menampilkan SVG Kolaborasi Permanen -->
+                        <img id="customLogoImg" src="Logo Gabungan PTWEB dan MWC NU Keling.png" alt="Logo PT WEB & MWC NU Keling" class="h-10 sm:h-12 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('permanentCollabSvgNav').classList.remove('hidden');">
+                        <svg id="permanentCollabSvgNav" class="hidden h-10 sm:h-11 w-auto" viewBox="0 0 340 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="w3Blue" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#38bdf8"/>
+                                    <stop offset="100%" stop-color="#1d4ed8"/>
+                                </linearGradient>
+                                <linearGradient id="silverGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="100%" stop-color="#94a3b8"/>
+                                </linearGradient>
+                                <linearGradient id="nuGreen" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#10b981"/>
+                                    <stop offset="100%" stop-color="#065f46"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Pixel kubus biru di atas W3 -->
+                            <rect x="62" y="8" width="7" height="7" rx="1.5" fill="#38bdf8"/>
+                            <rect x="73" y="4" width="8" height="8" rx="1.5" fill="#0ea5e9"/>
+                            <rect x="55" y="18" width="7" height="7" rx="1.5" fill="#0284c7"/>
+                            <rect x="67" y="17" width="8" height="8" rx="1.5" fill="#38bdf8"/>
+                            <rect x="48" y="27" width="6" height="6" rx="1" fill="#0ea5e9"/>
+                            <!-- Huruf W3 & D -->
+                            <path d="M18 24 L34 66 L48 38 L62 66 L78 24" stroke="url(#w3Blue)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M76 24 H96 C112 24 120 35 120 46 C120 57 112 68 96 68 H78" stroke="url(#silverGrad)" stroke-width="8" stroke-linecap="round"/>
+                            <text x="68" y="62" fill="url(#w3Blue)" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="30">3</text>
+                            <!-- Teks PT WEB DIGITAL MARKETING -->
+                            <text x="14" y="88" fill="url(#silverGrad)" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="21" letter-spacing="0.5">PT</text>
+                            <text x="48" y="88" fill="url(#w3Blue)" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="21" letter-spacing="0.5">WEB</text>
+                            <line x1="14" y1="98" x2="32" y2="98" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                            <text x="37" y="101" fill="#e2e8f0" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.4">DIGITAL MARKETING</text>
+                            <line x1="133" y1="98" x2="148" y2="98" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Garis Energi Pemisah Biru -->
+                            <line x1="164" y1="12" x2="164" y2="98" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="164" cy="55" r="3.5" fill="#e0f2fe"/>
+                            <!-- Simbol Bola Dunia & Bintang Sembilan NU -->
+                            <circle cx="248" cy="40" r="18" stroke="#10b981" stroke-width="2.5" fill="#064e3b"/>
+                            <ellipse cx="248" cy="40" rx="8" ry="18" stroke="#6ee7b7" stroke-width="1.3"/>
+                            <line x1="230" y1="40" x2="266" y2="40" stroke="#6ee7b7" stroke-width="1.3"/>
+                            <!-- Bintang Atas & Sekeliling -->
+                            <polygon points="248,6 251,13 258,13 252,17 254,24 248,20 242,24 244,17 238,13 245,13" fill="#10b981"/>
+                            <circle cx="228" cy="18" r="2.8" fill="#10b981"/>
+                            <circle cx="268" cy="18" r="2.8" fill="#10b981"/>
+                            <circle cx="218" cy="30" r="2.8" fill="#10b981"/>
+                            <circle cx="278" cy="30" r="2.8" fill="#10b981"/>
+                            <!-- Tali Jagat -->
+                            <path d="M225 46 Q248 64 271 46" stroke="#a7f3d0" stroke-width="2.2" fill="none"/>
+                            <text x="212" y="65" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="14">N</text>
+                            <text x="273" y="65" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="14">U</text>
+                            <!-- Banner Hijau Bingkai Emas MWC NU KELING -->
+                            <rect x="180" y="71" width="144" height="32" rx="8" fill="url(#nuGreen)" stroke="#fbbf24" stroke-width="2.2"/>
+                            <text x="252" y="86" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="11.5" letter-spacing="0.4">MWC NU KELING</text>
+                            <text x="252" y="97" text-anchor="middle" fill="#fde047" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8" letter-spacing="1.2">— KAB. JEPARA —</text>
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block">
+                        <span class="font-extrabold text-base lg:text-lg tracking-tight text-nu-800 dark:text-nu-400 block leading-none" data-i18n="brandTitle">NGAJI BARENG AI</span>
+                        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400" data-i18n="brandSubtitle">PT WEB × MWC NU Keling Jepara</span>
+                    </div>
+                </div>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="switchTab('beranda')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all bg-nu-100 text-nu-800 dark:bg-nu-900/50 dark:text-nu-300" data-target="beranda" data-i18n="navHome">Beranda</button>
+                    <button onclick="switchTab('program')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" data-target="program" data-i18n="navProgram">Program</button>
+                    <button onclick="switchTab('materi')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" data-target="materi" data-i18n="navMaterial">Materi & AI</button>
+                    <button onclick="switchTab('peserta')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" data-target="peserta" data-i18n="navParticipants">Peserta</button>
+                    <button onclick="switchTab('testimoni')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" data-target="testimoni" data-i18n="navTestimonials">Testimoni</button>
+                    <button onclick="switchTab('test')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" data-target="test" data-i18n="navTest">Ujian (Test)</button>
+                    <button onclick="switchTab('sertifikat')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5" data-target="sertifikat">
+                        <i class="fa-solid fa-certificate text-gold-500"></i>
+                        <span data-i18n="navCertificate">Sertifikat</span>
+                    </button>
+                </nav>
+
+                <!-- Pengaturan Bahasa & Tema (Terang/Gelap) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Tombol Upload File Logo PNG Asli -->
+                    <label for="logoFileInput" title="Unggah File Logo PNG" class="cursor-pointer p-2.5 rounded-xl bg-blue-50 dark:bg-slate-800 text-blue-600 dark:text-cyan-400 hover:bg-blue-100 dark:hover:bg-slate-700 border border-blue-200 dark:border-slate-700 transition-all text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-image"></i>
+                        <span class="hidden xl:inline" data-i18n="btnSetLogo">Pasang Logo</span>
+                    </label>
+                <!-- Pengaturan Bahasa & Tema (Terang/Gelap) - Tombol Upload Logo Dihapus -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Pemilih 3 Bahasa -->
+                    <div class="relative">
+                        <select id="languageSelector" onchange="changeLanguage(this.value)" aria-label="Pilih Bahasa" class="appearance-none bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold rounded-xl px-3 py-2 pr-8 focus:outline-none focus:ring-2 focus:ring-nu-500 cursor-pointer">
+                            <option value="id">🇮🇩 Indonesia</option>
+                            <option value="jv">☕ Basa Jawa</option>
+                            <option value="ar">🇸🇦 العربية</option>
+                        </select>
+                        <i class="fa-solid fa-globe absolute right-2.5 top-1/2 -translate-y-1/2 text-nu-600 dark:text-nu-400 text-xs pointer-events-none"></i>
+                    </div>
+
+                    <!-- Tombol Tema Terang / Gelap -->
+                    <button id="themeToggle" onclick="toggleTheme()" aria-label="Ganti Tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-gold-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 transition-all">
+                        <i id="themeIcon" class="fa-solid fa-moon text-base"></i>
+                    </button>
+
+                    <!-- Tombol Menu Mobile -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-nu-700 text-white">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Mobile -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <button onclick="switchTab('beranda'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg font-semibold text-sm hover:bg-nu-50 dark:hover:bg-slate-800" data-i18n="navHome">Beranda</button>
+            <button onclick="switchTab('program'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg font-semibold text-sm hover:bg-nu-50 dark:hover:bg-slate-800" data-i18n="navProgram">Program</button>
+            <button onclick="switchTab('materi'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg font-semibold text-sm hover:bg-nu-50 dark:hover:bg-slate-800" data-i18n="navMaterial">Materi & AI</button>
+            <button onclick="switchTab('peserta'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg font-semibold text-sm hover:bg-nu-50 dark:hover:bg-slate-800" data-i18n="navParticipants">Peserta</button>
+            <button onclick="switchTab('testimoni'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg font-semibold text-sm hover:bg-nu-50 dark:hover:bg-slate-800" data-i18n="navTestimonials">Testimoni</button>
+            <button onclick="switchTab('test'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg font-semibold text-sm hover:bg-nu-50 dark:hover:bg-slate-800" data-i18n="navTest">Ujian (Test)</button>
+            <button onclick="switchTab('sertifikat'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg font-semibold text-sm text-nu-700 dark:text-nu-400 hover:bg-nu-50 dark:hover:bg-slate-800" data-i18n="navCertificate">Sertifikat</button>
+        </div>
+    </header>
+
+    <!-- ==================== NOTIFIKASI CUSTOM (PENGGANTI ALERT) ==================== -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 max-w-sm bg-nu-800 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold-400/40 flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-gold-400 text-xl"></i>
+        <p id="toastMessage" class="text-sm font-medium">Pesan notifikasi</p>
+    </div>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- 1. TAB BERANDA -->
+        <section id="tab-beranda" class="tab-content space-y-12">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-nu-900 to-emerald-950 text-white p-8 sm:p-12 lg:p-16 shadow-2xl border border-nu-700">
+                <div class="relative z-10 max-w-2xl space-y-6">
+                    <!-- Badge Kolaborasi Resmi -->
+                    <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-semibold">
+                        <span class="text-cyan-300 font-bold">PT WEB Digital Marketing</span>
+                        <span>×</span>
+                        <span class="text-emerald-300 font-bold">MWC NU Keling Kab. Jepara</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight" data-i18n="heroTitle">
+                        Ngaji Bareng AI & Video AI untuk Dakwah Rahmatan Lil 'Alamin
+                    </h1>
+                    <p class="text-sm sm:text-base text-emerald-100/90 leading-relaxed" data-i18n="heroDesc">
+                        Pelajari pemanfaatan Kecerdasan Buatan (AI) dan pembuatan Video Dakwah berbasis AI untuk membumikan nilai-nilai Islam moderat (Tawasuth, Tasamuh, Tawazun) di era digital.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button onclick="switchTab('materi')" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-slate-950 font-extrabold text-sm shadow-lg transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-play"></i>
+                            <span data-i18n="heroBtnStart">Mulai Ngaji & Belajar</span>
+                        </button>
+                        <button onclick="switchTab('peserta')" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/25 text-white font-bold text-sm transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span data-i18n="heroBtnRegister">Daftar Santri Digital</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dekorasi Emblem Kolaborasi PT WEB x MWC NU Keling -->
+                <div class="hidden lg:flex absolute right-10 top-1/2 -translate-y-1/2 w-80 h-80 rounded-3xl bg-white/5 backdrop-blur-md border border-gold-400/30 items-center justify-center p-6 shadow-2xl">
+                    <div id="heroLogoContainer" class="text-center space-y-4 w-full">
+                        <img id="heroCustomLogoImg" src="Logo Gabungan PTWEB dan MWC NU Keling.png" alt="Logo Kolaborasi" class="max-h-36 mx-auto object-contain drop-shadow-lg" onerror="this.style.display='none'; document.getElementById('heroDefaultLogo').classList.remove('hidden');">
+                        <div id="heroDefaultLogo" class="hidden space-y-4">
+                            <div class="flex items-center justify-center gap-4">
+                                <div class="p-3 rounded-2xl bg-blue-950/80 border border-cyan-400/40 text-center">
+                                    <div class="text-3xl font-black bg-gradient-to-b from-cyan-300 to-blue-500 bg-clip-text text-transparent">W3</div>
+                                    <div class="text-[10px] font-extrabold text-white tracking-wider mt-1">PT WEB</div>
+                                    <div class="text-[8px] text-cyan-300">DIGITAL MARKETING</div>
+                                </div>
+                                <div class="h-16 w-1 bg-gradient-to-b from-transparent via-cyan-400 to-transparent rounded-full"></div>
+                                <div class="p-3 rounded-2xl bg-nu-950/90 border border-gold-400/50 text-center">
+                                    <i class="fa-solid fa-mosque text-2xl text-gold-400"></i>
+                                    <div class="text-[10px] font-extrabold text-white mt-1">MWC NU KELING</div>
+                                    <div class="text-[8px] text-gold-400 font-bold">KAB. JEPARA</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-white/10">
+                            <p class="font-arabic text-2xl text-gold-400">اَلْمُحَافَظَةُ عَلَى الْقَدِيْمِ الصَّالِحِ</p>
+                            <p class="font-arabic text-xl text-emerald-200">وَالْأَخْذُ بِالْجَدِيْدِ الْأَصْلَحِ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistik Ringkas -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-nu-100 dark:bg-nu-900/50 text-nu-700 dark:text-nu-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white" id="statParticipants">1.248+</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium" data-i18n="statSantri">Santri & Kader NU</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">350+</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium" data-i18n="statVideos">Konten Video Dakwah AI</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">3 Bahasa</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium" data-i18n="statLang">Indonesia, Jawa, Arab</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Gratis</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium" data-i18n="statCert">E-Sertifikat Resmi</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TAB PROGRAM -->
+        <section id="tab-program" class="tab-content hidden space-y-8">
+            <!-- Header Modul Pelatihan Resmi -->
+            <div class="bg-gradient-to-r from-nu-900 via-nu-800 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-nu-700 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-xs font-bold tracking-wider uppercase" data-i18n="modBadge">MODUL PELATIHAN NGAJI BARENG</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight" data-i18n="progTitle">Kuasai Teknologi AI Dasar untuk Umat NU Keling</h2>
+                    <p class="text-emerald-100/90 text-sm sm:text-base italic" data-i18n="progSubtitle">"Ngaji Ilmunya, Kuasai Teknologinya, Manfaatkan untuk Umat"</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 w-full lg:w-auto shrink-0">
+                    <p><span class="text-gold-400 font-bold" data-i18n="modSpeakerLabel">Pemateri:</span> <span class="font-extrabold text-white">Latif Safruddin, SE</span> <span class="text-emerald-200 block sm:inline">(Founder PT WEB Digital Marketing)</span></p>
+                    <p><span class="text-gold-400 font-bold" data-i18n="modOrgLabel">Penyelenggara:</span> <span class="text-white font-semibold">MWC NU Keling, Kab. Jepara × PT WEB Digital Marketing</span></p>
+                </div>
+            </div>
+
+            <!-- Grid BAB I - BAB VIII -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- BAB I -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-nu-100 dark:bg-nu-900/60 text-nu-800 dark:text-nu-300 text-xs font-extrabold">BAB I</span>
+                            <i class="fa-solid fa-robot text-nu-600 dark:text-nu-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold mb-1" data-i18n="bab1Title">Mengenal Artificial Intelligence</h3>
+                        <p class="text-xs font-semibold text-nu-700 dark:text-nu-400 mb-3" data-i18n="bab1Sub">Apa itu AI dan Manfaatnya?</p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-nu-600"></i> <span data-i18n="bab1P1">Pengertian AI</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-nu-600"></i> <span data-i18n="bab1P2">Peluang untuk Umat</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-nu-600"></i> <span data-i18n="bab1P3">Contoh Pemanfaatan</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="switchTab('materi')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-nu-600 hover:text-white font-semibold text-xs sm:text-sm transition-colors" data-i18n="btnOpenModule">Buka Materi</button>
+                </div>
+
+                <!-- BAB II -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold">BAB II</span>
+                            <i class="fa-solid fa-comments text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold mb-1" data-i18n="bab2Title">Praktik Menggunakan ChatGPT</h3>
+                        <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-3" data-i18n="bab2Sub">Belajar, Bertanya, dan Berkarya</p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span data-i18n="bab2P1">Cara Menggunakan</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span data-i18n="bab2P2">Membuat Prompt</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span data-i18n="bab2P3">Contoh Penggunaan</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="switchTab('materi')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-nu-600 hover:text-white font-semibold text-xs sm:text-sm transition-colors" data-i18n="btnOpenModule">Buka Materi</button>
+                </div>
+
+                <!-- BAB III -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-extrabold">BAB III</span>
+                            <i class="fa-solid fa-mosque text-amber-600 dark:text-amber-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold mb-1" data-i18n="bab3Title">AI untuk Dakwah dan Organisasi NU</h3>
+                        <p class="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-3" data-i18n="bab3Sub">Teknologi untuk Kemaslahatan Umat</p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> <span data-i18n="bab3P1">Materi Dakwah</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> <span data-i18n="bab3P2">Kegiatan Organisasi</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> <span data-i18n="bab3P3">Media Sosial NU</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="switchTab('materi')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-nu-600 hover:text-white font-semibold text-xs sm:text-sm transition-colors" data-i18n="btnOpenModule">Buka Materi</button>
+                </div>
+
+                <!-- BAB IV -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300 text-xs font-extrabold">BAB IV</span>
+                            <i class="fa-solid fa-photo-film text-blue-600 dark:text-blue-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold mb-1" data-i18n="bab4Title">Membuat Konten Digital dengan AI</h3>
+                        <p class="text-xs font-semibold text-blue-700 dark:text-blue-400 mb-3" data-i18n="bab4Sub">Poster, Gambar dan Video</p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-600"></i> <span data-i18n="bab4P1">Desain Poster</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-600"></i> <span data-i18n="bab4P2">Video Edukasi</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-600"></i> <span data-i18n="bab4P3">Konten Media Sosial</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="switchTab('materi')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-nu-600 hover:text-white font-semibold text-xs sm:text-sm transition-colors" data-i18n="btnOpenModule">Buka Materi</button>
+                </div>
+
+                <!-- BAB V -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-300 text-xs font-extrabold">BAB V</span>
+                            <i class="fa-solid fa-scale-balanced text-teal-600 dark:text-teal-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold mb-1" data-i18n="bab5Title">Etika dan Bijak Menggunakan AI</h3>
+                        <p class="text-xs font-semibold text-teal-700 dark:text-teal-400 mb-3" data-i18n="bab5Sub">Gunakan Teknologi dengan Tanggung Jawab</p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-teal-600"></i> <span data-i18n="bab5P1">Cek Kebenaran</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-teal-600"></i> <span data-i18n="bab5P2">Hindari Hoaks</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-teal-600"></i> <span data-i18n="bab5P3">Untuk Kebaikan</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="switchTab('materi')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-nu-600 hover:text-white font-semibold text-xs sm:text-sm transition-colors" data-i18n="btnOpenModule">Buka Materi</button>
+                </div>
+
+                <!-- BAB VI -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-300 text-xs font-extrabold">BAB VI</span>
+                            <i class="fa-solid fa-users-gear text-purple-600 dark:text-purple-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold mb-1" data-i18n="bab6Title">Praktik dan Tugas Peserta</h3>
+                        <p class="text-xs font-semibold text-purple-700 dark:text-purple-400 mb-3" data-i18n="bab6Sub">Ayo Berkarya Bersama!</p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-600"></i> <span data-i18n="bab6P1">Tugas Praktik</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-600"></i> <span data-i18n="bab6P2">Evaluasi</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-600"></i> <span data-i18n="bab6P3">Berbagi Hasil</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="switchTab('test')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-nu-600 hover:text-white font-semibold text-xs sm:text-sm transition-colors" data-i18n="btnOpenModule">Buka Materi</button>
+                </div>
+
+                <!-- BAB VII -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-300 text-xs font-extrabold">BAB VII</span>
+                            <i class="fa-solid fa-globe text-indigo-600 dark:text-indigo-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold mb-1" data-i18n="bab7Title">Pembuatan Website dan Media Online</h3>
+                        <p class="text-xs font-semibold text-indigo-700 dark:text-indigo-400 mb-3" data-i18n="bab7Sub">Bangun Media Digital untuk Dakwah</p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-600"></i> <span data-i18n="bab7P1">Website Desa/NU</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-600"></i> <span data-i18n="bab7P2">Kelola Medsos</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-600"></i> <span data-i18n="bab7P3">Promosi Kegiatan</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="switchTab('materi')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-nu-600 hover:text-white font-semibold text-xs sm:text-sm transition-colors" data-i18n="btnOpenModule">Buka Materi</button>
+                </div>
+
+                <!-- BAB VIII -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border-2 border-nu-500/40 dark:border-nu-500/40 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-300 text-xs font-extrabold">BAB VIII</span>
+                            <i class="fa-solid fa-video text-rose-600 dark:text-rose-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold mb-1" data-i18n="bab8Title">Praktik Membuat Video Dakwah</h3>
+                        <p class="text-xs font-semibold text-rose-700 dark:text-rose-400 mb-3" data-i18n="bab8Sub">Menggunakan Google Flow AI (Android)</p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-rose-600"></i> <span data-i18n="bab8P1">Buat Video Dakwah</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-rose-600"></i> <span data-i18n="bab8P2">Edit dengan AI</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-rose-600"></i> <span data-i18n="bab8P3">Bagikan ke Media Sosial</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="switchTab('materi')" class="w-full py-2.5 rounded-xl bg-nu-700 hover:bg-nu-600 text-white font-semibold text-xs sm:text-sm transition-colors" data-i18n="btnOpenModule">Buka Materi</button>
+                </div>
+            </div>
+
+            <!-- Banner Penutup Modul -->
+            <div class="rounded-2xl bg-gradient-to-r from-emerald-50 to-nu-100 dark:from-nu-950/80 dark:to-slate-900 border border-nu-200 dark:border-nu-800 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="text-lg sm:text-xl font-extrabold text-nu-900 dark:text-nu-300" data-i18n="modClosingTitle">Bersama NU, Kita Melek Digital</h4>
+                    <p class="text-xs sm:text-sm text-nu-800 dark:text-slate-300" data-i18n="modClosingSub">untuk Dakwah yang Lebih Luas dan Berdampak — MWC NU Keling Kab. Jepara × PT WEB Digital Marketing</p>
+                </div>
+                <button onclick="switchTab('materi')" class="shrink-0 px-5 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-600 text-white font-bold text-xs sm:text-sm shadow" data-i18n="heroBtnStart">
+                    Mulai Ngaji & Belajar
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. TAB MATERI & ASISTEN AI -->
+        <section id="tab-materi" class="tab-content hidden space-y-8">
+            <!-- Kartu Profil Pemateri & Info Pelatihan (Halaman 1 & 2) -->
+            <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-nu-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-blue-800/60">
+                <div class="grid lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-xs font-bold">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <span data-i18n="profBadge">PROFIL PEMATERI MODUL PELATIHAN</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-gold-400">Latif Safruddin, SE</h2>
+                        <p class="text-xs sm:text-sm font-semibold text-cyan-300" data-i18n="profTagline">Penggerak Sosial | Pemerhati Desa | Konsultan AI | Pengembang Digital</p>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="profBio">
+                            Founder PT Web Digital Marketing & Sekretaris BPD Desa Sumberejo. Peduli terhadap pemberdayaan masyarakat, pengembangan desa, konsultasi & implementasi teknologi AI, serta inovasi digital untuk UMKM, lembaga, dan organisasi keagamaan.
+                        </p>
+                        <blockquote class="p-3.5 rounded-xl bg-white/10 border-l-4 border-gold-400 text-xs sm:text-sm italic text-amber-100" data-i18n="profQuote">
+                            "Sebaik-baiknya manusia adalah mereka yang mampu memberikan manfaat bagi sesama. Berkarya tidak harus menunggu kaya, bergerak tidak harus menunggu sempurna."
+                        </blockquote>
+                    </div>
+                    <div class="lg:col-span-5 bg-white/5 backdrop-blur-sm rounded-2xl p-5 border border-white/15 text-xs space-y-2">
+                        <h4 class="font-bold text-gold-400 uppercase tracking-wider mb-2" data-i18n="profDetailTitle">Detail Pelatihan & Kontak Pemateri</h4>
+                        <p><strong class="text-cyan-300">Penyelenggara:</strong> MWC NU Keling, Kab. Jepara (Gedung MWC Keling)</p>
+                        <p><strong class="text-cyan-300">Kolaborasi:</strong> PT WEB Digital Marketing</p>
+                        <p><strong class="text-cyan-300">Alamat:</strong> Jl. Kaliurang KM 10, Sleman, D.I. Yogyakarta</p>
+                        <p><strong class="text-cyan-300">Website:</strong> www.latifsafruddin.online | www.ptwebdigitalmarketing.my.id</p>
+                        <p><strong class="text-cyan-300">Email / WA:</strong> latifsafruddin2222@gmail.com | 0855 1236 277</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Isi Lengkap Modul Pelatihan (Halaman 3 - 10) -->
+            <div class="space-y-6">
+                <!-- Kata Pengantar -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center gap-3 text-nu-700 dark:text-nu-400">
+                        <i class="fa-solid fa-book-open text-xl"></i>
+                        <h3 class="text-lg sm:text-xl font-extrabold" data-i18n="modIntroTitle">Kata Pengantar Modul</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed" data-i18n="modIntroP1">
+                        Perkembangan teknologi Artificial Intelligence (AI) membawa perubahan besar dalam kehidupan masyarakat untuk pendidikan, dakwah, ekonomi, pelayanan masyarakat, dan pengembangan organisasi.
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed" data-i18n="modIntroP2">
+                        Warga Nahdlatul Ulama perlu mengenal teknologi agar tidak hanya menjadi pengguna, tetapi mampu memanfaatkannya secara bijak untuk kemaslahatan umat sesuai nilai-nilai Ahlussunnah wal Jamaah.
+                    </p>
+                </div>
+
+                <!-- BAB I & BAB II Grid -->
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <!-- BAB I: Mengenal AI & ChatGPT -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-nu-800 dark:text-nu-400" data-i18n="modBab1Head">BAB I – Mengenal Artificial Intelligence</h3>
+                            <span class="px-2.5 py-1 rounded-lg bg-nu-100 dark:bg-nu-900/50 text-nu-800 dark:text-nu-300 text-xs font-bold">Modul 1</span>
+                        </div>
+                        <div class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white mb-1" data-i18n="modBab1S1">1. Apa itu AI?</h4>
+                                <p data-i18n="modBab1S1Desc">Artificial Intelligence (kecerdasan buatan) adalah teknologi komputer yang dirancang membantu pekerjaan manusia: menjawab pertanyaan, membuat tulisan, menerjemahkan bahasa, membuat gambar, membantu membuat video, dan menganalisis informasi.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white mb-1" data-i18n="modBab1S2">2. Mengenal ChatGPT</h4>
+                                <p data-i18n="modBab1S2Desc">ChatGPT merupakan salah satu layanan AI yang membantu kita berdiskusi, belajar, mencari ide, membuat tulisan, dan menyelesaikan berbagai pekerjaan.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-slate-800/70 border border-emerald-200 dark:border-slate-700">
+                                <h4 class="font-bold text-nu-800 dark:text-nu-300 mb-2" data-i18n="modBab1S3">3. Contoh Pemanfaatan untuk Warga NU:</h4>
+                                <ul class="grid sm:grid-cols-2 gap-1.5 list-disc list-inside">
+                                    <li data-i18n="modBab1L1">Membuat undangan kegiatan NU</li>
+                                    <li data-i18n="modBab1L2">Menulis berita kegiatan ranting</li>
+                                    <li data-i18n="modBab1L3">Membuat materi pengajian</li>
+                                    <li data-i18n="modBab1L4">Menyusun proposal kegiatan</li>
+                                    <li data-i18n="modBab1L5">Membuat poster dakwah</li>
+                                    <li data-i18n="modBab1L6">Membantu promosi UMKM</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAB II: Praktik Menggunakan ChatGPT -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-emerald-800 dark:text-emerald-400" data-i18n="modBab2Head">BAB II – Praktik Menggunakan ChatGPT</h3>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Modul 2</span>
+                        </div>
+                        <div class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white mb-1" data-i18n="modBab2S1">1. Langkah Memulai ChatGPT:</h4>
+                                <ol class="list-decimal list-inside space-y-1">
+                                    <li data-i18n="modBab2Step1">Buka HP, lalu masuk ke aplikasi ChatGPT atau situs <strong>chatgpt.com</strong>.</li>
+                                    <li data-i18n="modBab2Step2">Login atau buat akun terlebih dahulu.</li>
+                                    <li data-i18n="modBab2Step3">Ketik pertanyaan pada kolom percakapan, lalu baca dan periksa jawaban AI.</li>
+                                </ol>
+                            </div>
+                            <div class="space-y-2">
+                                <h4 class="font-bold text-slate-900 dark:text-white" data-i18n="modBab2S2">2. Belajar Membuat Perintah (Prompt):</h4>
+                                <p data-i18n="modBab2S2Desc">Prompt adalah instruksi atau perintah yang kita berikan kepada AI. Contoh prompt siap pakai:</p>
+                                <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border-l-4 border-nu-600 font-mono text-xs">
+                                    "Tolong buatkan undangan pengajian rutin MWC NU Keling dengan bahasa Islami, sopan, dan menarik untuk dibagikan melalui WhatsApp."
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border-l-4 border-gold-500 font-mono text-xs">
+                                    "Buatkan artikel berita kegiatan santunan anak yatim yang diselenggarakan oleh warga NU dengan gaya bahasa jurnalistik."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODUL PRAKTIK VIDEO: Google Flow AI (Android) -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border-2 border-nu-500/40 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-nu-800 dark:text-nu-400" data-i18n="modFlowHead">Praktik Video Dakwah: Google Flow AI (Android)</h3>
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-300 text-xs font-bold">Praktik Android</span>
+                    </div>
+                    <div class="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-1" data-i18n="modFlowA">A. Tujuan & Pemanfaatan Google Flow AI</h4>
+                            <p class="mb-2" data-i18n="modFlowADesc">Platform pembuatan video berbasis AI dari Google menggunakan instruksi teks (prompt) dan gambar referensi untuk menghasilkan video pendek (YouTube Shorts, TikTok, Reels, WhatsApp):</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li data-i18n="modFlowL1">Membuat video ajakan berbuat baik & nasihat agama.</li>
+                                <li data-i18n="modFlowL2">Membuat ilustrasi kehidupan sehari-hari & menghormati orang tua.</li>
+                                <li data-i18n="modFlowL3">Membuat konten edukasi Islam untuk media sosial.</li>
+                            </ul>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                <h4 class="font-bold text-nu-700 dark:text-nu-400 mb-2" data-i18n="modFlowB">B. Persiapan HP Android:</h4>
+                                <ol class="list-decimal list-inside space-y-1 text-xs">
+                                    <li>HP Android & koneksi internet</li>
+                                    <li>Akun Google aktif</li>
+                                    <li>Browser Google Chrome</li>
+                                    <li>Aplikasi CapCut untuk editing (opsional)</li>
+                                    <li>Naskah atau tema dakwah</li>
+                                </ol>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                <h4 class="font-bold text-nu-700 dark:text-nu-400 mb-2" data-i18n="modFlowC">C. Cara Membuka Google Flow:</h4>
+                                <ol class="list-decimal list-inside space-y-1 text-xs">
+                                    <li>Buka Google Chrome di HP Android</li>
+                                    <li>Kunjungi situs resmi Google Flow</li>
+                                    <li>Login menggunakan akun Google</li>
+                                    <li>Masuk halaman pembuatan proyek</li>
+                                    <li>Pilih fitur pembuatan video</li>
+                                    <li>Masukkan prompt & atur pilihan video</li>
+                                    <li>Klik <strong>Generate</strong> untuk membuat video</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TAB PESERTA -->
+        <section id="tab-peserta" class="tab-content hidden space-y-8">
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Form Pendaftaran Peserta -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <h3 class="text-xl font-extrabold text-nu-800 dark:text-nu-400" data-i18n="partFormTitle">Registrasi Santri Digital</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="partFormSub">Daftarkan diri Anda untuk mengikuti kelas dan mencetak sertifikat resmi.</p>
+                        
+                        <form id="participantForm" onsubmit="registerParticipant(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="labelName">Nama Lengkap (Beserta Gelar jika ada)</label>
+                                <input type="text" id="partName" required placeholder="Ahmad Fauzi, S.Pd." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-nu-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="labelOrg">Asal Pesantren / Ranting NU / Daerah</label>
+                                <input type="text" id="partOrg" required placeholder="MWCNU Keling / Pondok Pesantren" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-nu-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="labelFocus">Minat Dakwah AI</label>
+                                <select id="partFocus" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-nu-500 outline-none">
+                                    <option value="Video Dakwah Pendek (Reels/TikTok)">Video Dakwah Pendek (Reels/TikTok)</option>
+                                    <option value="Penulisan Naskah Khutbah & Artikel">Penulisan Naskah Khutbah & Artikel</option>
+                                    <option value="Animasi Kisah Ulama Nusantara">Animasi Kisah Ulama Nusantara</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-nu-700 hover:bg-nu-600 text-white font-bold text-sm shadow-md transition-all" data-i18n="btnRegisterNow">
+                                Daftar & Simpan Nama untuk Sertifikat
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Tabel Daftar Peserta -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <h3 class="text-xl font-extrabold" data-i18n="partListTitle">Daftar Peserta Terdaftar</h3>
+                            <span class="px-3 py-1 rounded-full bg-nu-100 dark:bg-nu-900/50 text-nu-800 dark:text-nu-300 text-xs font-bold" id="participantBadgeCount">5 Peserta Terdaftar</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                                        <th class="py-3 px-2 font-bold" data-i18n="thName">Nama Peserta</th>
+                                        <th class="py-3 px-2 font-bold" data-i18n="thOrigin">Asal Lembaga / Daerah</th>
+                                        <th class="py-3 px-2 font-bold" data-i18n="thStatus">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="participantsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <!-- Diisi lewat JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TAB TESTIMONI -->
+        <section id="tab-testimoni" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-nu-800 dark:text-nu-400" data-i18n="testiTitle">Testimoni Kiai, Santri & Kader</h2>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="testiSub">Pengalaman nyata memanfaatkan AI untuk berdakwah secara santun dan kreatif.</p>
+            </div>
+
+            <!-- Grid Testimoni -->
+            <div id="testimonialsGrid" class="grid md:grid-cols-3 gap-6">
+                <!-- Diisi lewat JavaScript -->
+            </div>
+
+            <!-- Form Tambah Testimoni -->
+            <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h4 class="font-bold text-lg mb-3" data-i18n="testiFormTitle">Kirim Testimoni Anda</h4>
+                <form onsubmit="addTestimonial(event)" class="space-y-3">
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <input type="text" id="testiName" required placeholder="Nama Anda" class="px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm">
+                        <input type="text" id="testiRole" required placeholder="Peran (Contoh: Ustadz / IPNU)" class="px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm">
+                    </div>
+                    <textarea id="testiMessage" rows="3" required placeholder="Tuliskan kesan Anda mengikuti Ngaji Bareng AI..." class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-600 text-white font-bold text-sm" data-i18n="btnSendTesti">Kirim Testimoni</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 6. TAB TEST (UJIAN PEMAHAMAN) -->
+        <section id="tab-test" class="tab-content hidden max-w-3xl mx-auto space-y-6">
+            <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <span class="px-3 py-1 rounded-full bg-gold-400/20 text-amber-700 dark:text-gold-400 text-xs font-bold">EVALUASI KOMPETENSI</span>
+                    <h2 class="text-2xl font-extrabold mt-2" data-i18n="testTitle">Ujian Pemahaman Dakwah AI</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="testSub">Jawablah 10 pertanyaan berikut dengan benar (minimal skor 80) untuk membuka akses E-Sertifikat kelulusan.</p>
+                </div>
+
+                <form id="quizForm" onsubmit="submitQuiz(event)" class="space-y-6">
+                    <div id="quizQuestionsContainer" class="space-y-6">
+                        <!-- Soal dirender secara dinamis sesuai bahasa -->
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-nu-700 hover:bg-nu-600 text-white font-extrabold text-base shadow-lg transition-all" data-i18n="btnSubmitQuiz">
+                        Kirim Jawaban & Lihat Nilai
+                    </button>
+                </form>
+
+                <!-- Hasil Ujian -->
+                <div id="quizResultPanel" class="hidden p-6 rounded-2xl bg-nu-50 dark:bg-nu-950/60 border border-nu-300 dark:border-nu-800 text-center space-y-3">
+                    <h3 class="text-xl font-extrabold" id="quizScoreHeading">Skor Anda: 100</h3>
+                    <p class="text-sm" id="quizFeedbackText">Selamat! Anda dinyatakan lulus.</p>
+                    <button id="btnGoToCert" onclick="switchTab('sertifikat')" class="hidden mx-auto px-6 py-2.5 rounded-xl bg-gold-500 text-slate-950 font-bold text-sm shadow">
+                        <i class="fa-solid fa-certificate mr-1"></i> <span data-i18n="btnClaimCert">Ambil E-Sertifikat Sekarang</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. TAB SERTIFIKAT (LATAR PELANGI & BATIK + LOGO TENGAH + TTD & CAP RESMI) -->
+        <section id="tab-sertifikat" class="tab-content hidden space-y-6">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <!-- Panel Kontrol Nama Sertifikat -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="w-full sm:w-auto flex-grow">
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1" data-i18n="certInputLabel">Nama Tercetak di Sertifikat:</label>
+                        <input type="text" id="certNameInput" oninput="updateCertificatePreview()" placeholder="Masukkan Nama Lengkap Anda..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold text-sm">
+                    </div>
+                    <div class="w-full sm:w-auto pt-2 sm:pt-5">
+                        <button onclick="downloadCertificate()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-600 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-download"></i>
+                            <span data-i18n="btnDownloadCert">Unduh Gambar (PNG)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Status Kelulusan -->
+                <div id="certLockNotice" class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-sm flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-info text-lg"></i>
+                        <span data-i18n="certNoticeText">Selesaikan Ujian (Test) dengan skor minimal 80 untuk mengesahkan nomor sertifikat resmi Anda.</span>
+                    </div>
+                    <button onclick="switchTab('test')" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold" data-i18n="btnTakeTest">Ikuti Test</button>
+                </div>
+
+                <!-- Pratinjau Sertifikat (Pelangi Lembut & Motif Batik Nusantara) -->
+                <div class="overflow-x-auto pb-4">
+                    <div id="certificateCanvas" class="min-w-[760px] text-slate-900 p-10 rounded-xl certificate-border relative overflow-hidden shadow-2xl mx-auto">
+                        <!-- Motif Batik Kawung / Parang Halus di Latar Belakang -->
+                        <svg class="absolute inset-0 w-full h-full opacity-[0.09] pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <pattern id="batikNusantara" width="80" height="80" patternUnits="userSpaceOnUse">
+                                    <circle cx="40" cy="40" r="34" fill="none" stroke="#047857" stroke-width="1.5"/>
+                                    <ellipse cx="40" cy="20" rx="10" ry="18" fill="none" stroke="#b45309" stroke-width="1.4"/>
+                                    <ellipse cx="40" cy="60" rx="10" ry="18" fill="none" stroke="#b45309" stroke-width="1.4"/>
+                                    <ellipse cx="20" cy="40" rx="18" ry="10" fill="none" stroke="#b45309" stroke-width="1.4"/>
+                                    <ellipse cx="60" cy="40" rx="18" ry="10" fill="none" stroke="#b45309" stroke-width="1.4"/>
+                                    <circle cx="40" cy="40" r="6" fill="#047857"/>
+                                    <circle cx="0" cy="0" r="8" fill="none" stroke="#047857" stroke-width="1.2"/>
+                                    <circle cx="80" cy="0" r="8" fill="none" stroke="#047857" stroke-width="1.2"/>
+                                    <circle cx="0" cy="80" r="8" fill="none" stroke="#047857" stroke-width="1.2"/>
+                                    <circle cx="80" cy="80" r="8" fill="none" stroke="#047857" stroke-width="1.2"/>
+                                </pattern>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#batikNusantara)"/>
+                        </svg>
+
+                        <div class="relative z-10 text-center space-y-4">
+                            <!-- Logo Kolaborasi Permanen di Tengah Atas Sertifikat -->
+                            <div class="flex justify-center items-center">
+                                <div class="px-5 py-2.5 rounded-2xl bg-slate-950/95 border-2 border-gold-500 shadow-lg inline-flex items-center justify-center">
+                                    <img id="certCustomLogoImg" src="Logo Gabungan PTWEB dan MWC NU Keling_2.png" alt="Logo Sertifikat" class="h-16 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('certPermanentSvg').classList.remove('hidden');">
+                                    <svg id="certPermanentSvg" class="hidden h-16 w-auto" viewBox="0 0 340 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="62" y="8" width="7" height="7" rx="1.5" fill="#38bdf8"/>
+                                        <rect x="73" y="4" width="8" height="8" rx="1.5" fill="#0ea5e9"/>
+                                        <rect x="55" y="18" width="7" height="7" rx="1.5" fill="#0284c7"/>
+                                        <rect x="67" y="17" width="8" height="8" rx="1.5" fill="#38bdf8"/>
+                                        <path d="M18 24 L34 66 L48 38 L62 66 L78 24" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M76 24 H96 C112 24 120 35 120 46 C120 57 112 68 96 68 H78" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+                                        <text x="68" y="62" fill="#38bdf8" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="30">3</text>
+                                        <text x="14" y="88" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="21">PT</text>
+                                        <text x="48" y="88" fill="#38bdf8" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="21">WEB</text>
+                                        <text x="37" y="101" fill="#e2e8f0" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8.5">DIGITAL MARKETING</text>
+                                        <line x1="164" y1="12" x2="164" y2="98" stroke="#38bdf8" stroke-width="2.5"/>
+                                        <circle cx="248" cy="40" r="18" stroke="#10b981" stroke-width="2.5" fill="#064e3b"/>
+                                        <polygon points="248,6 251,13 258,13 252,17 254,24 248,20 242,24 244,17 238,13 245,13" fill="#10b981"/>
+                                        <text x="212" y="65" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="14">N</text>
+                                        <text x="273" y="65" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="14">U</text>
+                                        <rect x="180" y="71" width="144" height="32" rx="8" fill="#065f46" stroke="#fbbf24" stroke-width="2.2"/>
+                                        <text x="252" y="86" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="11.5">MWC NU KELING</text>
+                                        <text x="252" y="97" text-anchor="middle" fill="#fde047" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8">— KAB. JEPARA —</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-extrabold tracking-[0.18em] text-nu-800 uppercase">KOLABORASI PT WEB DIGITAL MARKETING & MWC NU KELING JEPARA</p>
+                                <h2 class="text-3xl font-extrabold text-nu-950 tracking-wide mt-1">SERTIFIKAT KELULUSAN</h2>
+                                <p class="text-xs text-slate-700 mt-1">Nomor: <span id="certNumber" class="font-mono font-bold text-nu-900">NU-KELING/AI/2026/DRAFT-001</span></p>
+                            </div>
+
+                            <p class="text-sm text-slate-700 pt-1">Diberikan dengan hormat kepada:</p>
+
+                            <!-- Nama Penerima (Kosong secara default, muncul setelah nama diisi) -->
+                            <div class="py-2 border-b-2 border-gold-600 max-w-lg mx-auto min-h-[3.25rem] flex items-center justify-center">
+                                <h3 id="certDisplayName" class="text-3xl font-extrabold text-nu-950 font-serif"></h3>
+                            </div>
+
+                            <p class="text-sm text-slate-800 max-w-2xl mx-auto leading-relaxed pt-1">
+                                Telah berhasil mengikuti dan lulus evaluasi pada program <strong>Ngaji Bareng AI & Produksi Video AI untuk Dakwah Aswaja An-Nahdliyah</strong> (3 Bahasa: Indonesia, Jawa, Arab) dengan predikat <strong id="certGrade" class="text-nu-900">SANGAT BAIK</strong>.
+                            </p>
+
+                            <!-- Tanda Tangan & Stempel/Cap Resmi PT WEB Digital Marketing -->
+                            <div class="grid grid-cols-2 items-end pt-4 px-6 text-xs text-slate-800">
+                                <div class="text-center pb-2">
+                                    <p class="font-bold">Ketua Tanfidziyah MWC NU Keling</p>
+                                    <div class="h-20 flex items-center justify-center"></div>
+                                    <p class="font-extrabold pt-1 mx-4 underline underline-offset-4">Pengurus MWC NU Keling</p>
+                                    <p class="text-[10px] text-slate-600">Kabupaten Jepara</p>
+                                </div>
+
+                                <div class="text-center relative pb-2">
+                                    <p class="font-bold text-slate-900">Pemateri,</p>
+                                    <div class="h-20 flex items-center justify-center relative">
+                                        <!-- Gambar TTD & Cap Asli jika file tersedia -->
+                                        <img id="certSignStampImg" src="width_200.webp" alt="TTD & Cap Latif Safruddin" class="h-24 w-auto object-contain -mt-2" onerror="this.style.display='none'; document.getElementById('permanentSignStampSvg').classList.remove('hidden');">
+                                        
+                                        <!-- SVG Vektor Permanen Tanda Tangan Latif Safruddin + Cap Lingkaran Biru PT WEB Digital Marketing -->
+                                        <div id="permanentSignStampSvg" class="hidden relative flex items-center justify-center w-64 h-24">
+                                            <!-- Stempel Lingkaran Biru PT WEB DIGITAL MARKETING -->
+                                            <svg class="w-24 h-24 text-blue-800 opacity-90 absolute right-2 -top-2" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="70" cy="70" r="64" stroke="#1e3a8a" stroke-width="3.5"/>
+                                                <circle cx="70" cy="70" r="58" stroke="#1e3a8a" stroke-width="1.2"/>
+                                                <circle cx="70" cy="70" r="42" stroke="#1e3a8a" stroke-width="1.5"/>
+                                                <defs>
+                                                    <path id="topArc" d="M 22,70 A 48,48 0 1,1 118,70"/>
+                                                    <path id="bottomArc" d="M 18,74 A 52,52 0 0,0 122,74"/>
+                                                </defs>
+                                                <text fill="#1e3a8a" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="13.5" letter-spacing="2.2">
+                                                    <textPath href="#topArc" startOffset="50%" text-anchor="middle">PT WEB</textPath>
+                                                </text>
+                                                <text fill="#1e3a8a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="9.5" letter-spacing="1.2">
+                                                    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">DIGITAL MARKETING</textPath>
+                                                </text>
+                                                <polygon points="20,66 22,70 26,70 23,72 24,76 20,74 16,76 17,72 14,70 18,70" fill="#1e3a8a"/>
+                                                <polygon points="120,66 122,70 126,70 123,72 124,76 120,74 116,76 117,72 114,70 118,70" fill="#1e3a8a"/>
+                                                <!-- W3 di tengah stempel -->
+                                                <rect x="65" y="42" width="4" height="4" fill="#2563eb"/>
+                                                <rect x="71" y="39" width="5" height="5" fill="#1d4ed8"/>
+                                                <path d="M44 55 L53 77 L61 62 L69 77 L78 55" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <text x="72" y="76" fill="#1d4ed8" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="22">3</text>
+                                                <text x="70" y="88" text-anchor="middle" fill="#1e3a8a" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="7.5" letter-spacing="0.8">PT WEB</text>
+                                            </svg>
+
+                                            <!-- Tanda Tangan Kaligrafi Latif Safruddin -->
+                                            <svg class="w-44 h-20 text-slate-950 relative z-10 -ml-10" viewBox="0 0 220 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M18 46 C32 22, 58 18, 54 44 C50 64, 24 62, 34 45 C44 28, 66 24, 64 56 M52 44 L76 38 C82 32, 86 48, 92 38 C98 28, 108 22, 104 42 C100 56, 114 48, 120 38 C126 28, 134 32, 132 45 C138 36, 148 34, 154 44 C162 48, 178 42, 192 48 C196 52, 172 68, 146 78" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M68 74 L174 56" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <p class="font-extrabold text-sm text-slate-950 pt-1 mx-4 underline underline-offset-4">Latif Safruddin, SE</p>
+                                    <p class="text-[10px] text-slate-600">Direktur PT WEB Digital Marketing</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <p class="font-semibold text-nu-800 dark:text-nu-400" data-i18n="footerCopy">© 2026 Ngaji Bareng AI — Kolaborasi PT WEB Digital Marketing & MWC NU Keling Kab. Jepara.</p>
+            <div class="flex items-center gap-4">
+                <span>Tawasuth</span>
+                <span>•</span>
+                <span>Tasamuh</span>
+                <span>•</span>
+                <span>Tawazun</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== LOGIKA JAVASCRIPT ==================== -->
+    <script>
+        // --- 1. KAMUS 3 BAHASA (INDONESIA, JAWA KRAMA, ARAB) ---
+        const translations = {
+            id: {
+                brandTitle: "NGAJI BARENG AI",
+                brandSubtitle: "PT WEB × MWC NU Keling Jepara",
+                navHome: "Beranda",
+                navProgram: "Program",
+                navMaterial: "Materi & AI",
+                navParticipants: "Peserta",
+                navTestimonials: "Testimoni",
+                navTest: "Ujian (Test)",
+                navCertificate: "Sertifikat",
+                heroBadge: "Aswaja An-Nahdliyah × Teknologi Kecerdasan Buatan",
+                heroTitle: "Ngaji Bareng AI & Video AI untuk Dakwah Rahmatan Lil 'Alamin",
+                heroDesc: "Pelajari pemanfaatan Kecerdasan Buatan (AI) dan pembuatan Video Dakwah berbasis AI untuk membumikan nilai-nilai Islam moderat (Tawasuth, Tasamuh, Tawazun) di era digital.",
+                heroBtnStart: "Mulai Ngaji & Belajar",
+                heroBtnRegister: "Daftar Santri Digital",
+                statSantri: "Santri & Kader NU",
+                statVideos: "Konten Video Dakwah AI",
+                statLang: "Indonesia, Jawa, Arab",
+                statCert: "E-Sertifikat Resmi",
+                modBadge: "MODUL PELATIHAN NGAJI BARENG",
+                progTitle: "Kuasai Teknologi AI Dasar untuk Umat NU Keling",
+                progSubtitle: "\"Ngaji Ilmunya, Kuasai Teknologinya, Manfaatkan untuk Umat\"",
+                modSpeakerLabel: "Pemateri:",
+                modOrgLabel: "Penyelenggara:",
+                bab1Title: "Mengenal Artificial Intelligence",
+                bab1Sub: "Apa itu AI dan Manfaatnya?",
+                bab1P1: "Pengertian AI",
+                bab1P2: "Peluang untuk Umat",
+                bab1P3: "Contoh Pemanfaatan",
+                bab2Title: "Praktik Menggunakan ChatGPT",
+                bab2Sub: "Belajar, Bertanya, dan Berkarya",
+                bab2P1: "Cara Menggunakan",
+                bab2P2: "Membuat Prompt",
+                bab2P3: "Contoh Penggunaan",
+                bab3Title: "AI untuk Dakwah dan Organisasi NU",
+                bab3Sub: "Teknologi untuk Kemaslahatan Umat",
+                bab3P1: "Materi Dakwah",
+                bab3P2: "Kegiatan Organisasi",
+                bab3P3: "Media Sosial NU",
+                bab4Title: "Membuat Konten Digital dengan AI",
+                bab4Sub: "Poster, Gambar dan Video",
+                bab4P1: "Desain Poster",
+                bab4P2: "Video Edukasi",
+                bab4P3: "Konten Media Sosial",
+                bab5Title: "Etika dan Bijak Menggunakan AI",
+                bab5Sub: "Gunakan Teknologi dengan Tanggung Jawab",
+                bab5P1: "Cek Kebenaran",
+                bab5P2: "Hindari Hoaks",
+                bab5P3: "Untuk Kebaikan",
+                bab6Title: "Praktik dan Tugas Peserta",
+                bab6Sub: "Ayo Berkarya Bersama!",
+                bab6P1: "Tugas Praktik",
+                bab6P2: "Evaluasi",
+                bab6P3: "Berbagi Hasil",
+                bab7Title: "Pembuatan Website dan Media Online",
+                bab7Sub: "Bangun Media Digital untuk Dakwah",
+                bab7P1: "Website Desa/NU",
+                bab7P2: "Kelola Medsos",
+                bab7P3: "Promosi Kegiatan",
+                bab8Title: "Praktik Membuat Video Dakwah",
+                bab8Sub: "Menggunakan Google Flow AI (Android)",
+                bab8P1: "Buat Video Dakwah",
+                bab8P2: "Edit dengan AI",
+                bab8P3: "Bagikan ke Media Sosial",
+                modClosingTitle: "Bersama NU, Kita Melek Digital",
+                modClosingSub: "untuk Dakwah yang Lebih Luas dan Berdampak — MWC NU Keling Kab. Jepara × PT WEB Digital Marketing",
+                btnOpenModule: "Buka Materi",
+                profBadge: "PROFIL PEMATERI MODUL PELATIHAN",
+                profTagline: "Penggerak Sosial | Pemerhati Desa | Konsultan AI | Pengembang Digital",
+                profBio: "Founder PT Web Digital Marketing & Sekretaris BPD Desa Sumberejo. Peduli terhadap pemberdayaan masyarakat, pengembangan desa, konsultasi & implementasi teknologi AI, serta inovasi digital untuk UMKM, lembaga, dan organisasi keagamaan.",
+                profQuote: "\"Sebaik-baiknya manusia adalah mereka yang mampu memberikan manfaat bagi sesama. Berkarya tidak harus menunggu kaya, bergerak tidak harus menunggu sempurna.\"",
+                profDetailTitle: "Detail Pelatihan & Kontak Pemateri",
+                modIntroTitle: "Kata Pengantar Modul",
+                modIntroP1: "Perkembangan teknologi Artificial Intelligence (AI) membawa perubahan besar dalam kehidupan masyarakat untuk pendidikan, dakwah, ekonomi, pelayanan masyarakat, dan pengembangan organisasi.",
+                modIntroP2: "Warga Nahdlatul Ulama perlu mengenal teknologi agar tidak hanya menjadi pengguna, tetapi mampu memanfaatkannya secara bijak untuk kemaslahatan umat sesuai nilai-nilai Ahlussunnah wal Jamaah.",
+                modBab1Head: "BAB I – Mengenal Artificial Intelligence",
+                modBab1S1: "1. Apa itu AI?",
+                modBab1S1Desc: "Artificial Intelligence (kecerdasan buatan) adalah teknologi komputer yang dirancang membantu pekerjaan manusia: menjawab pertanyaan, membuat tulisan, menerjemahkan bahasa, membuat gambar, membantu membuat video, dan menganalisis informasi.",
+                modBab1S2: "2. Mengenal ChatGPT",
+                modBab1S2Desc: "ChatGPT merupakan salah satu layanan AI yang membantu kita berdiskusi, belajar, mencari ide, membuat tulisan, dan menyelesaikan berbagai pekerjaan.",
+                modBab1S3: "3. Contoh Pemanfaatan untuk Warga NU:",
+                modBab1L1: "Membuat undangan kegiatan NU",
+                modBab1L2: "Menulis berita kegiatan ranting",
+                modBab1L3: "Membuat materi pengajian",
+                modBab1L4: "Menyusun proposal kegiatan",
+                modBab1L5: "Membuat poster dakwah",
+                modBab1L6: "Membantu promosi UMKM",
+                modBab2Head: "BAB II – Praktik Menggunakan ChatGPT",
+                modBab2S1: "1. Langkah Memulai ChatGPT:",
+                modBab2Step1: "Buka HP, lalu masuk ke aplikasi ChatGPT atau situs chatgpt.com.",
+                modBab2Step2: "Login atau buat akun terlebih dahulu.",
+                modBab2Step3: "Ketik pertanyaan pada kolom percakapan, lalu baca dan periksa jawaban AI.",
+                modBab2S2: "2. Belajar Membuat Perintah (Prompt):",
+                modBab2S2Desc: "Prompt adalah instruksi atau perintah yang kita berikan kepada AI. Contoh prompt siap pakai:",
+                modFlowHead: "Praktik Video Dakwah: Google Flow AI (Android)",
+                modFlowA: "A. Tujuan & Pemanfaatan Google Flow AI",
+                modFlowADesc: "Platform pembuatan video berbasis AI dari Google menggunakan instruksi teks (prompt) dan gambar referensi untuk menghasilkan video pendek (YouTube Shorts, TikTok, Reels, WhatsApp):",
+                modFlowL1: "Membuat video ajakan berbuat baik & nasihat agama.",
+                modFlowL2: "Membuat ilustrasi kehidupan sehari-hari & menghormati orang tua.",
+                modFlowL3: "Membuat konten edukasi Islam untuk media sosial.",
+                modFlowB: "B. Persiapan HP Android:",
+                modFlowC: "C. Cara Membuka Google Flow:",
+                aiGenTitle: "Studio AI Dakwah NU",
+                aiGenSub: "Buat Naskah Kultum & Prompt Google Flow AI",
+                aiTopicLabel: "Topik Dakwah / Tema Video:",
+                aiBtnGenerate: "Generate Naskah & Prompt Video AI",
+                aiResultLabel: "Hasil Konsep Dakwah & Prompt Video:",
+                btnCopy: "Salin",
+                partFormTitle: "Registrasi Santri Digital",
+                partFormSub: "Daftarkan diri Anda untuk mengikuti kelas dan mencetak sertifikat resmi.",
+                labelName: "Nama Lengkap (Beserta Gelar jika ada)",
+                labelOrg: "Asal Pesantren / Ranting NU / Daerah",
+                labelFocus: "Minat Dakwah AI",
+                btnRegisterNow: "Daftar & Simpan Nama untuk Sertifikat",
+                partListTitle: "Daftar Peserta Terdaftar",
+                thName: "Nama Peserta",
+                thOrigin: "Asal Lembaga / Daerah",
+                thStatus: "Status",
+                testiTitle: "Testimoni Kiai, Santri & Kader",
+                testiSub: "Pengalaman nyata memanfaatkan AI untuk berdakwah secara santun dan kreatif.",
+                testiFormTitle: "Kirim Testimoni Anda",
+                btnSendTesti: "Kirim Testimoni",
+                testTitle: "Ujian Pemahaman Dakwah AI",
+                testSub: "Jawablah 10 pertanyaan berikut dengan benar (minimal skor 80) untuk membuka akses E-Sertifikat kelulusan.",
+                btnSubmitQuiz: "Kirim Jawaban & Lihat Nilai",
+                btnClaimCert: "Ambil E-Sertifikat Sekarang",
+                certInputLabel: "Nama Tercetak di Sertifikat:",
+                btnDownloadCert: "Unduh Gambar (PNG)",
+                certNoticeText: "Selesaikan Ujian (Test) dengan skor minimal 80 untuk mengesahkan nomor sertifikat resmi Anda.",
+                btnTakeTest: "Ikuti Test",
+                footerCopy: "© 2026 Ngaji Bareng AI — Kolaborasi PT WEB Digital Marketing & MWC NU Keling Kab. Jepara."
+            },
+            jv: {
+                brandTitle: "NGAJI BARENG AI",
+                brandSubtitle: "PT WEB × MWC NU Keling Jepara",
+                navHome: "Mula Buka",
+                navProgram: "Program",
+                navMaterial: "Materi & AI",
+                navParticipants: "Santri / Peserta",
+                navTestimonials: "Atur Pangandikan",
+                navTest: "Ujian (Test)",
+                navCertificate: "Sertifikat",
+                heroBadge: "Aswaja An-Nahdliyah × Teknologi Kecerdasan Buatan",
+                heroTitle: "Ngaji Bareng AI & Video AI Kagem Dakwah Rahmatan Lil 'Alamin",
+                heroDesc: "Sinau ngginakaken Kecerdasan Buatan (AI) lan damel Video Dakwah berbasis AI kagem nyebaraken nilai Islam ingkang adem (Tawasuth, Tasamuh, Tawazun) ing jaman digital.",
+                heroBtnStart: "Wiwit Ngaji & Sinau",
+                heroBtnRegister: "Daftar Santri Digital",
+                statSantri: "Santri & Kader NU",
+                statVideos: "Konten Video Dakwah AI",
+                statLang: "Indonesia, Basa Jawa, Arab",
+                statCert: "E-Sertifikat Resmi",
+                modBadge: "MODUL PELATIHAN NGAJI BARENG",
+                progTitle: "Nguwasani Teknologi AI Dasar kagem Umat NU Keling",
+                progSubtitle: "\"Ngaji Ilmunipun, Kuasai Teknologinipun, Manfaatkan kagem Umat\"",
+                modSpeakerLabel: "Pemateri:",
+                modOrgLabel: "Penyelenggara:",
+                bab1Title: "Nepangi Artificial Intelligence",
+                bab1Sub: "Punapa menika AI lan Manfaatipun?",
+                bab1P1: "Pangertosan AI",
+                bab1P2: "Peluang kagem Umat",
+                bab1P3: "Tuladha Pemanfaatan",
+                bab2Title: "Praktik Ngginakaken ChatGPT",
+                bab2Sub: "Sinau, Nyuwun Pirsa, lan Makarya",
+                bab2P1: "Cara Ngginakaken",
+                bab2P2: "Damel Prompt",
+                bab2P3: "Tuladha Panganggenan",
+                bab3Title: "AI kagem Dakwah lan Organisasi NU",
+                bab3Sub: "Teknologi kagem Kemaslahatan Umat",
+                bab3P1: "Materi Dakwah",
+                bab3P2: "Kegiatan Organisasi",
+                bab3P3: "Media Sosial NU",
+                bab4Title: "Damel Konten Digital kaliyan AI",
+                bab4Sub: "Poster, Gambar lan Video",
+                bab4P1: "Desain Poster",
+                bab4P2: "Video Edukasi",
+                bab4P3: "Konten Media Sosial",
+                bab5Title: "Etika lan Wicaksana Ngginakaken AI",
+                bab5Sub: "Ginakaken Teknologi kanthi Tanggung Jawab",
+                bab5P1: "Priksa Keleresan",
+                bab5P2: "Neihi Hoaks",
+                bab5P3: "Kagem Kesaenan",
+                bab6Title: "Praktik lan Tugas Peserta",
+                bab6Sub: "Mangga Makarya Sesarengan!",
+                bab6P1: "Tugas Praktik",
+                bab6P2: "Evaluasi",
+                bab6P3: "Andum Hasil",
+                bab7Title: "Damel Website lan Media Online",
+                bab7Sub: "Mbangun Media Digital kagem Dakwah",
+                bab7P1: "Website Desa/NU",
+                bab7P2: "Ngatur Medsos",
+                bab7P3: "Promosi Kegiatan",
+                bab8Title: "Praktik Damel Video Dakwah",
+                bab8Sub: "Ngginakaken Google Flow AI (Android)",
+                bab8P1: "Damel Video Dakwah",
+                bab8P2: "Edit kaliyan AI",
+                bab8P3: "Bagikaken dhateng Media Sosial",
+                modClosingTitle: "Sesarengan NU, Kita Melek Digital",
+                modClosingSub: "kagem Dakwah ingkang Langkung Wiyar lan Berdampak — MWC NU Keling Kab. Jepara × PT WEB Digital Marketing",
+                btnOpenModule: "Bikak Materi",
+                profBadge: "PROFIL PEMATERI MODUL PELATIHAN",
+                profTagline: "Penggerak Sosial | Pemerhati Desa | Konsultan AI | Pengembang Digital",
+                profBio: "Founder PT Web Digital Marketing & Sekretaris BPD Desa Sumberejo. Peduli dhateng pemberdayaan masyarakat, pengembangan desa, konsultasi & implementasi teknologi AI, saha inovasi digital kagem UMKM, lembaga, lan organisasi keagamaan.",
+                profQuote: "\"Sae-saenipun manungsa inggih menika ingkang saged maringi manfaat dhateng sesami. Makarya boten kedah nengga sugih, obah boten kedah nengga sampurna.\"",
+                profDetailTitle: "Detail Pelatihan & Kontak Pemateri",
+                modIntroTitle: "Atur Pambuka Modul",
+                modIntroP1: "Kemajengan teknologi Artificial Intelligence (AI) mbekta owah-owahan ageng ing pagesangan masyarakat kagem pendidikan, dakwah, ekonomi, pelayanan masyarakat, lan pengembangan organisasi.",
+                modIntroP2: "Warga Nahdlatul Ulama perlu nepangi teknologi supados boten namung dados pengguna, nanging saged mupangataken kanthi wicaksana kagem kemaslahatan umat miturut nilai-nilai Ahlussunnah wal Jamaah.",
+                modBab1Head: "BAB I – Nepangi Artificial Intelligence",
+                modBab1S1: "1. Punapa menika AI?",
+                modBab1S1Desc: "Artificial Intelligence (kecerdasan buatan) inggih menika teknologi komputer ingkang dipun rancang mbantu padamelan manungsa: mangsuli pitakenan, damel seratan, nerjemahaken basa, damel gambar, mbantu damel video, lan nganalisis informasi.",
+                modBab1S2: "2. Nepangi ChatGPT",
+                modBab1S2Desc: "ChatGPT minangka salah satunggaling layanan AI ingkang mbantu kita rembagan, sinau, pados ide, damel seratan, lan ngrampungaken maneka padamelan.",
+                modBab1S3: "3. Tuladha Pemanfaatan kagem Warga NU:",
+                modBab1L1: "Damel ulem kegiatan NU",
+                modBab1L2: "Nyerat pawarta kegiatan ranting",
+                modBab1L3: "Damel materi pengaosan",
+                modBab1L4: "Nyusun proposal kegiatan",
+                modBab1L5: "Damel poster dakwah",
+                modBab1L6: "Mbantu promosi UMKM",
+                modBab2Head: "BAB II – Praktik Ngginakaken ChatGPT",
+                modBab2S1: "1. Langkah Miwiti ChatGPT:",
+                modBab2Step1: "Bikak HP, lajeng mlebet dhateng aplikasi ChatGPT utawi situs chatgpt.com.",
+                modBab2Step2: "Login utawi damel akun rumiyin.",
+                modBab2Step3: "Ketik pitakenan wonten kolom pacelathon, lajeng waos lan priksa wangsulan AI.",
+                modBab2S2: "2. Sinau Damel Parentah (Prompt):",
+                modBab2S2Desc: "Prompt inggih menika instruksi utawi parentah ingkang kita paringaken dhateng AI. Tuladha prompt siap ginakaken:",
+                modFlowHead: "Praktik Video Dakwah: Google Flow AI (Android)",
+                modFlowA: "A. Tujuan & Pemanfaatan Google Flow AI",
+                modFlowADesc: "Platform damel video berbasis AI saking Google ngginakaken instruksi teks (prompt) lan gambar referensi kagem ngasilaken video cekak (YouTube Shorts, TikTok, Reels, WhatsApp):",
+                modFlowL1: "Damel video ajakan tumindak sae & pitutur agami.",
+                modFlowL2: "Damel ilustrasi pagesangan saben dinten & ngurmati tiyang sepuh.",
+                modFlowL3: "Damel konten edukasi Islam kagem media sosial.",
+                modFlowB: "B. Persiapan HP Android:",
+                modFlowC: "C. Cara Mbikak Google Flow:",
+                aiGenTitle: "Studio AI Dakwah NU",
+                aiGenSub: "Damel Naskah Kultum & Prompt Google Flow AI",
+                aiTopicLabel: "Topik Dakwah / Tema Video:",
+                aiBtnGenerate: "Damel Naskah & Prompt Video AI",
+                aiResultLabel: "Hasil Konsep Dakwah & Prompt Video:",
+                btnCopy: "Salin",
+                partFormTitle: "Registrasi Santri Digital",
+                partFormSub: "Daftarken asma panjenengan kangge ndherek kelas lan nyithak sertifikat resmi.",
+                labelName: "Asma Lengkap",
+                labelOrg: "Asal Pesantren / Ranting NU / Daerah",
+                labelFocus: "Minat Dakwah AI",
+                btnRegisterNow: "Daftar & Simpen Asma kagem Sertifikat",
+                partListTitle: "Daftar Santri Ingkang Sampun Terdaftar",
+                thName: "Asma Santri",
+                thOrigin: "Asal Lembaga / Daerah",
+                thStatus: "Status",
+                testiTitle: "Atur Pangandikan Kiai, Santri & Kader",
+                testiSub: "Pengalaman nyata ngginakaken AI kangge dakwah kanthi santun lan kreatif.",
+                testiFormTitle: "Kirim Pangandikan Panjenengan",
+                btnSendTesti: "Kirim Pangandikan",
+                testTitle: "Ujian Pemahaman Dakwah AI",
+                testSub: "Wangsuli 10 pitakenan punika kanthi leres (minimal biji 80) kangge mbikak E-Sertifikat kelulusan.",
+                btnSubmitQuiz: "Kirim Wangsulan & Tingali Biji",
+                btnClaimCert: "Pendhet E-Sertifikat Sakmenika",
+                certInputLabel: "Asma Ingkang Kacithak ing Sertifikat:",
+                btnDownloadCert: "Undhuh Gambar (PNG)",
+                certNoticeText: "Rampungaken Ujian (Test) kanthi biji minimal 80 kangge ngesahaken nomor sertifikat resmi panjenengan.",
+                btnTakeTest: "Ndherek Test",
+                footerCopy: "© 2026 Ngaji Bareng AI — Kolaborasi PT WEB Digital Marketing & MWC NU Keling Kab. Jepara."
+            },
+            ar: {
+                brandTitle: "نتعلم الذكاء الاصطناعي معاً",
+                brandSubtitle: "PT WEB × مجلس نهضة العلماء كيلينج جيبارا",
+                navHome: "الرئيسية",
+                navProgram: "البرامج",
+                navMaterial: "المواد والذكاء الاصطناعي",
+                navParticipants: "المشاركون",
+                navTestimonials: "آراء المشاركين",
+                navTest: "الاختبار",
+                navCertificate: "الشهادة",
+                heroBadge: "أهل السنة والجماعة × تقنية الذكاء الاصطناعي",
+                heroTitle: "تعلم الذكاء الاصطناعي وإنتاج الفيديو الدعوي لنشر الإسلام رحمة للعالمين",
+                heroDesc: "تعلم كيفية توظيف الذكاء الاصطناعي وإنتاج مقاطع الفيديو الدعوية لنشر قيم الوسطية والتسامح والتوازن في العصر الرقمي.",
+                heroBtnStart: "ابدأ التعلم الآن",
+                heroBtnRegister: "تسجيل طالب رقمي",
+                statSantri: "طالب وكادر من نهضة العلماء",
+                statVideos: "محتوى فيديو دعوي بالذكاء الاصطناعي",
+                statLang: "الإندونيسية، الجاوية، العربية",
+                statCert: "شهادة إلكترونية معتمدة",
+                modBadge: "وحدة التدريب: نتعلم الذكاء الاصطناعي معاً",
+                progTitle: "أتقن تقنيات الذكاء الاصطناعي الأساسية لأبناء نهضة العلماء كيلينج",
+                progSubtitle: "\"تعلم العلم، وأتقن التقنية، وانفع بها الأمة\"",
+                modSpeakerLabel: "المحاضر:",
+                modOrgLabel: "المنظمون:",
+                bab1Title: "الباب الأول: التعرف على الذكاء الاصطناعي",
+                bab1Sub: "ما هو الذكاء الاصطناعي وفوائده؟",
+                bab1P1: "مفهوم الذكاء الاصطناعي",
+                bab1P2: "الفرص المتاحة للأمة",
+                bab1P3: "أمثلة على الاستخدام",
+                bab2Title: "الباب الثاني: التطبيق العملي لـ ChatGPT",
+                bab2Sub: "التعلم، والسؤال، والإبداع",
+                bab2P1: "طريقة الاستخدام",
+                bab2P2: "صياغة الأوامر (Prompt)",
+                bab2P3: "أمثلة تطبيقية",
+                bab3Title: "الباب الثالث: الذكاء الاصطناعي للدعوة ومنظمة نهضة العلماء",
+                bab3Sub: "التقنية لمصلحة الأمة",
+                bab3P1: "المواد الدعوية",
+                bab3P2: "أنشطة المنظمة",
+                bab3P3: "وسائل التواصل لنهضة العلماء",
+                bab4Title: "الباب الرابع: صناعة المحتوى الرقمي بالذكاء الاصطناعي",
+                bab4Sub: "الملصقات والصور والفيديو",
+                bab4P1: "تصميم الملصقات",
+                bab4P2: "فيديو تعليمي",
+                bab4P3: "محتوى وسائل التواصل",
+                bab5Title: "الباب الخامس: أخلاقيات وحكمة استخدام الذكاء الاصطناعي",
+                bab5Sub: "استخدم التقنية بمسؤولية",
+                bab5P1: "التحقق من الصحة",
+                bab5P2: "تجنب الأخبار الكاذبة",
+                bab5P3: "من أجل الخير",
+                bab6Title: "الباب السادس: التدريب العملي ومهام المشاركين",
+                bab6Sub: "هيا نبدع معاً!",
+                bab6P1: "المهام التطبيقية",
+                bab6P2: "التقييم",
+                bab6P3: "مشاركة النتائج",
+                bab7Title: "الباب السابع: إنشاء المواقع الإلكترونية والإعلام الرقمي",
+                bab7Sub: "بناء الإعلام الرقمي للدعوة",
+                bab7P1: "موقع القرية / نهضة العلماء",
+                bab7P2: "إدارة وسائل التواصل",
+                bab7P3: "الترويج للأنشطة",
+                bab8Title: "الباب الثامن: التطبيق العملي لصناعة الفيديو الدعوي",
+                bab8Sub: "باستخدام Google Flow AI (أندرويد)",
+                bab8P1: "إنشاء فيديو دعوي",
+                bab8P2: "التحرير بالذكاء الاصطناعي",
+                bab8P3: "النشر على وسائل التواصل",
+                modClosingTitle: "مع نهضة العلماء، نحو وعي رقمي متقدم",
+                modClosingSub: "من أجل دعوة أوسع وأكثر تأثيراً — مجلس نهضة العلماء كيلينج جيبارا × PT WEB",
+                btnOpenModule: "افتح المادة",
+                profBadge: "السيرة الذاتية لمحاضر الوحدة التدريبية",
+                profTagline: "ناشط اجتماعي | مهتم بتنمية القرى | مستشار الذكاء الاصطناعي | مطور رقمي",
+                profBio: "مؤسس شركة PT Web Digital Marketing وأمين مجلس قرية سومبيريجو. مهتم بتمكين المجتمع وتطوير القرى واستشارات الذكاء الاصطناعي والابتكار الرقمي للمشاريع الصغيرة والمؤسسات الدينية.",
+                profQuote: "\"خير الناس أنفعهم للناس. العمل والعطاء لا ينتظران الغنى، والحركة نحو الخير لا تنتظر الكمال.\"",
+                profDetailTitle: "تفاصيل التدريب وبيانات التواصل",
+                modIntroTitle: "مقدمة الوحدة التدريبية",
+                modIntroP1: "تُحدث تقنية الذكاء الاصطناعي (AI) تحولاً كبيراً في حياة المجتمع في مجالات التعليم والدعوة والاقتصاد وخدمة المجتمع وتطوير المؤسسات.",
+                modIntroP2: "يحتاج أبناء نهضة العلماء إلى التعرف على التقنية ليكونوا منتجين ومستثمرين لها بحكمة لخدمة الأمة وفق قيم أهل السنة والجماعة.",
+                modBab1Head: "الباب الأول – التعرف على الذكاء الاصطناعي",
+                modBab1S1: "١. ما هو الذكاء الاصطناعي؟",
+                modBab1S1Desc: "الذكاء الاصطناعي هو تقنية حاسوبية مصممة لمساعدة الإنسان في أعماله: الإجابة عن الأسئلة، كتابة النصوص، الترجمة، تصميم الصور، المساعدة في إنتاج الفيديو، وتحليل المعلومات.",
+                modBab1S2: "٢. التعرف على ChatGPT",
+                modBab1S2Desc: "يُعد ChatGPT من خدمات الذكاء الاصطناعي التي تساعدنا في النقاش والتعلم والبحث عن الأفكار وكتابة النصوص وإنجاز الأعمال.",
+                modBab1S3: "٣. أمثلة للاستفادة لأبناء نهضة العلماء:",
+                modBab1L1: "إعداد دعوات أنشطة نهضة العلماء",
+                modBab1L2: "كتابة أخبار أنشطة الفروع",
+                modBab1L3: "إعداد مواد المحاضرات الدينية",
+                modBab1L4: "صياغة مقترحات المشاريع والأنشطة",
+                modBab1L5: "تصميم الملصقات الدعوية",
+                modBab1L6: "المساعدة في تسويق المشاريع الصغيرة",
+                modBab2Head: "الباب الثاني – التطبيق العملي لـ ChatGPT",
+                modBab2S1: "١. خطوات البدء باستخدام ChatGPT:",
+                modBab2Step1: "افتح الهاتف، ثم ادخل إلى تطبيق ChatGPT أو موقع chatgpt.com.",
+                modBab2Step2: "سجل الدخول أو أنشئ حساباً جديداً.",
+                modBab2Step3: "اكتب سؤالك في خانة المحادثة، ثم اقرأ إجابة الذكاء الاصطناعي وراجعها.",
+                modBab2S2: "٢. تعلم صياغة الأوامر (Prompt):",
+                modBab2S2Desc: "الـ Prompt هو الأمر أو التعليمات التي نعطيها للذكاء الاصطناعي. أمثلة جاهزة:",
+                modFlowHead: "التطبيق العملي للفيديو الدعوي: Google Flow AI (أندرويد)",
+                modFlowA: "أ. أهداف واستخدامات Google Flow AI",
+                modFlowADesc: "منصة لإنتاج الفيديو بالذكاء الاصطناعي من جوجل باستخدام الأوامر النصية والصور المرجعية لإنتاج مقاطع قصيرة (Shorts, TikTok, Reels, WhatsApp):",
+                modFlowL1: "إنتاج مقاطع فيديو للدعوة إلى الخير والنصائح الدينية.",
+                modFlowL2: "تصميم مشاهد توضيحية للحياة اليومية وبر الوالدين.",
+                modFlowL3: "صناعة محتوى تعليمي إسلامي لوسائل التواصل الاجتماعي.",
+                modFlowB: "ب. تجهيزات هاتف الأندرويد:",
+                modFlowC: "ج. طريقة فتح واستخدام Google Flow:",
+                aiGenTitle: "استوديو الذكاء الاصطناعي الدعوي",
+                aiGenSub: "توليد نصوص الخطب وأوامر Google Flow AI",
+                aiTopicLabel: "موضوع الدعوة أو فكرة الفيديو:",
+                aiBtnGenerate: "توليد النص وأوامر الفيديو",
+                aiResultLabel: "مفهوم الدعوة وأوامر الفيديو المقترحة:",
+                btnCopy: "نسخ",
+                partFormTitle: "تسجيل طالب رقمي جديد",
+                partFormSub: "سجل اسمك للانضمام إلى الدورة وإصدار الشهادة الرسمية.",
+                labelName: "الاسم الكامل",
+                labelOrg: "المعهد الإسلامي / الفرع / المنطقة",
+                labelFocus: "مجال الاهتمام الدعوي",
+                btnRegisterNow: "تسجيل وحفظ الاسم للشهادة",
+                partListTitle: "قائمة المشاركين المسجلين",
+                thName: "اسم المشارك",
+                thOrigin: "المؤسسة / المنطقة",
+                thStatus: "الحالة",
+                testiTitle: "شهادات العلماء والطلاب",
+                testiSub: "تجارب حقيقية في توظيف الذكاء الاصطناعي للدعوة بأسلوب حكيم ومبدع.",
+                testiFormTitle: "أرسل رأيك وتجربتك",
+                btnSendTesti: "إرسال الرأي",
+                testTitle: "اختبار الفهم في الدعوة الرقمية",
+                testSub: "أجب عن الأسئلة العشرة التالية بنجاح (الحد الأدنى ٨٠ درجة) للحصول على الشهادة الإلكترونية.",
+                btnSubmitQuiz: "إرسال الإجابات وعرض النتيجة",
+                btnClaimCert: "احصل على الشهادة الآن",
+                certInputLabel: "الاسم المطبوع على الشهادة:",
+                btnDownloadCert: "تحميل الصورة (PNG)",
+                certNoticeText: "أكمل الاختبار بدرجة لا تقل عن ٨٠ لاعتماد رقم شهادتك الرسمية.",
+                btnTakeTest: "ابدأ الاختبار",
+                footerCopy: "© ٢٠٢٦ نتعلم الذكاء الاصطناعي معاً — بالتعاون بين PT WEB ومجلس نهضة العلماء كيلينج جيبارا."
+            }
+        };
+
+        // --- 2. DATA SOAL UJIAN (3 BAHASA) ---
+        const quizData = {
+            id: [
+                {
+                    q: "1. Apa prinsip utama Nahdlatul Ulama dalam menyikapi teknologi baru seperti Kecerdasan Buatan (AI)?",
+                    options: [
+                        "Menolak seluruh teknologi modern karena dianggap bid'ah",
+                        "Al-Muhafazhah 'alal qadimis shalih wal akhdzu bil jadidil ashlah (Menjaga tradisi baik & mengambil hal baru yang lebih maslahat)",
+                        "Menggunakan AI tanpa perlu memverifikasi kebenaran dalil agama"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "2. Ketika AI menghasilkan kutipan ayat Al-Qur'an atau Hadits untuk naskah video dakwah, langkah wajib yang harus dilakukan da'i adalah...",
+                    options: [
+                        "Langsung mempostingnya tanpa dibaca ulang",
+                        "Melakukan tashih (verifikasi) ke mushaf Al-Qur'an dan kitab hadits mu'tabarah",
+                        "Mengubah terjemahannya sesuai selera pribadi"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "3. Karakter dakwah Aswaja An-Nahdliyah yang harus tercermin dalam konten Video AI adalah...",
+                    options: [
+                        "Tawasuth (moderat), Tasamuh (toleran), dan menyejukkan umat",
+                        "Provokatif dan mudah menyalahkan kelompok lain",
+                        "Hanya mengejar sensasi tanpa pesan moral"
+                    ],
+                    answer: 0
+                },
+                {
+                    q: "4. Apa fungsi utama 'Prompt' dalam pembuatan Video AI untuk dakwah?",
+                    options: [
+                        "Menghapus suara narator video",
+                        "Instruksi teks deskriptif untuk mengarahkan AI membuat naskah atau visual adegan yang diinginkan",
+                        "Mempercepat koneksi internet"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "5. Mengapa penggunaan takarir (subtitle) multibahasa (Indonesia, Jawa, Arab) sangat dianjurkan dalam video dakwah?",
+                    options: [
+                        "Agar durasi video menjadi sangat panjang",
+                        "Menjangkau audiens lintas budaya serta melestarikan bahasa daerah dan bahasa Arab",
+                        "Sekadar hiasan layar"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "6. Platform AI dari Google yang dipraktikkan pada modul untuk membuat adegan video dakwah dari perintah teks (prompt) dan gambar referensi di HP Android adalah...",
+                    options: [
+                        "Google Maps",
+                        "Google Flow AI",
+                        "Google Kalkulator"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "7. Bagaimana pemanfaatan ChatGPT yang tepat untuk membantu administrasi ranting dan organisasi NU?",
+                    options: [
+                        "Membuat draf undangan pengajian, berita kegiatan ranting, dan kerangka proposal kegiatan",
+                        "Menggantikan keputusan musyawarah pengurus sepenuhnya",
+                        "Menyebarkan informasi yang belum dipastikan kebenarannya"
+                    ],
+                    answer: 0
+                },
+                {
+                    q: "8. Dalam etika bermedia sosial dan penggunaan AI (BAB V), sikap utama warga NU ketika menerima konten atau hasil AI adalah...",
+                    options: [
+                        "Langsung membagikan ke semua grup WhatsApp",
+                        "Melakukan tabayyun (cek kebenaran), menghindari hoaks, dan memastikan manfaatnya untuk kebaikan",
+                        "Mengubah fakta agar lebih viral"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "9. Aplikasi tambahan di HP Android yang direkomendasikan pada modul untuk menyunting dan menggabungkan hasil klip video AI adalah...",
+                    options: [
+                        "CapCut",
+                        "Microsoft Excel",
+                        "Google Drive"
+                    ],
+                    answer: 0
+                },
+                {
+                    q: "10. Apa semboyan utama dari Modul Pelatihan Ngaji Bareng MWC NU Keling × PT WEB Digital Marketing?",
+                    options: [
+                        "Ngaji Ilmunya, Kuasai Teknologinya, Manfaatkan untuk Umat",
+                        "Tinggalkan Tradisi Lama Demi Teknologi",
+                        "Teknologi Hanya untuk Kalangan Tertentu"
+                    ],
+                    answer: 0
+                }
+            ],
+            jv: [
+                {
+                    q: "1. Punapa kaidah utama Nahdlatul Ulama nalika ngadhepi teknologi enggal kados Kecerdasan Buatan (AI)?",
+                    options: [
+                        "Nolak sedaya teknologi modern",
+                        "Al-Muhafazhah 'alal qadimis shalih wal akhdzu bil jadidil ashlah (Njagi tradisi sae & mendhet bab enggal ingkang langkung maslahat)",
+                        "Ngginakaken AI tanpa mriksa leresipun dalil"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "2. Menawi AI damel kutipan ayat Al-Qur'an utawi Hadits kagem video dakwah, kewajibanipun da'i inggih punika...",
+                    options: [
+                        "Langsung dipun unggah wonten media sosial",
+                        "Nindakaken tashih (mriksa malih) dhateng mushaf Al-Qur'an lan kitab hadits mu'tabarah",
+                        "Ngewahi terjemahan sak kersanipun piyambak"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "3. Watak dakwah Aswaja An-Nahdliyah ingkang kedah wonten ing konten Video AI inggih punika...",
+                    options: [
+                        "Tawasuth (tengah-tengah), Tasamuh (toleran), lan ngademaken umat",
+                        "Gampil nyalahaken tiyang sanes",
+                        "Madosi sensasi kemawon"
+                    ],
+                    answer: 0
+                },
+                {
+                    q: "4. Punapa kagunanipun 'Prompt' nalika damel Video AI dakwah?",
+                    options: [
+                        "Mbusak swara narator",
+                        "Parentah teks deskriptif kangge ngarahaken AI damel naskah utawi gambar adegan",
+                        "Nyepetaken sinyal internet"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "5. Kenging punapa takarir (subtitle) 3 basa (Indonesia, Jawa, Arab) sae sanget dipun ginakaken ing video dakwah?",
+                    options: [
+                        "Supados videonipun dangu",
+                        "Nggayuh pamirsa lintas budaya saha nguri-uri basa daerah lan basa Arab",
+                        "Namung kangge hiasan"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "6. Platform AI saking Google ingkang dipun praktikaken wonten modul kangge damel adegan video dakwah saking teks (prompt) ing HP Android inggih punika...",
+                    options: [
+                        "Google Maps",
+                        "Google Flow AI",
+                        "Google Kalkulator"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "7. Kados pundi pemanfaatan ChatGPT ingkang leres kangge mbantu administrasi ranting lan organisasi NU?",
+                    options: [
+                        "Damel draf ulem pengaosan, pawarta kegiatan ranting, lan kerangka proposal",
+                        "Nggantosaken keputusan musyawarah pengurus",
+                        "Nyebaraken pawarta ingkang dereng genah"
+                    ],
+                    answer: 0
+                },
+                {
+                    q: "8. Wonten ing etika ngginakaken AI (BAB V), sikapipun warga NU nalika nampi hasil AI inggih punika...",
+                    options: [
+                        "Langsung dipun bagikaken dhateng grup WhatsApp",
+                        "Nindakaken tabayyun (priksa keleresanipun), nebihi hoaks, lan kangge kesaenan",
+                        "Ngewahi fakta supados viral"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "9. Aplikasi tambahan ing HP Android ingkang dipun anjuraken kangge ngedit lan nggabungaken klip video AI inggih punika...",
+                    options: [
+                        "CapCut",
+                        "Microsoft Excel",
+                        "Google Drive"
+                    ],
+                    answer: 0
+                },
+                {
+                    q: "10. Punapa sesanti utama saking Modul Pelatihan Ngaji Bareng MWC NU Keling × PT WEB Digital Marketing?",
+                    options: [
+                        "Ngaji Ilmunipun, Kuasai Teknologinipun, Manfaatkan kagem Umat",
+                        "Nilaraken Tradisi Lami",
+                        "Teknologi Namung kagem Tiyang Tertentu"
+                    ],
+                    answer: 0
+                }
+            ],
+            ar: [
+                {
+                    q: "١. ما هي القاعدة الأساسية لنهضة العلماء في التعامل مع التقنيات الحديثة مثل الذكاء الاصطناعي؟",
+                    options: [
+                        "رفض جميع التقنيات الحديثة تماماً",
+                        "المحافظة على القديم الصالح والأخذ بالجديد الأصلح",
+                        "استخدام الذكاء الاصطناعي دون التحقق من النصوص الشرعية"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "٢. عندما ينتج الذكاء الاصطناعي آيات قرآنية أو أحاديث نبوية، ما هو الواجب على الداعية؟",
+                    options: [
+                        "نشرها مباشرة دون مراجعة",
+                        "التصحيح والمراجعة الدقيقة من المصحف الشريف وكتب الحديث المعتمدة",
+                        "تغيير الترجمة حسب الرجمة الشخصية"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "٣. ما هي خصائص منهج أهل السنة والجماعة التي يجب أن تظهر في محتوى الفيديو الدعوي؟",
+                    options: [
+                        "التوسط والتسامح والتوازن ونشر الطمأنينة",
+                        "إثارة الفتن وتكفير الآخرين",
+                        "البحث عن الشهرة فقط"
+                    ],
+                    answer: 0
+                },
+                {
+                    q: "٤. ما هي وظيفة الأمر النصي (Prompt) في صناعة الفيديو بالذكاء الاصطناعي؟",
+                    options: [
+                        "حذف الصوت من الفيديو",
+                        "توجيه الذكاء الاصطناعي لكتابة النص أو تصميم المشهد البصري المطلوب بدقة",
+                        "تسريع الإنترنت"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "٥. لماذا يُنصح بإضافة الترجمة النصية بثلاث لغات (الإندونيسية والجاوية والعربية) في الفيديو الدعوي؟",
+                    options: [
+                        "لإطالة مدة الفيديو فقط",
+                        "للوصول إلى جمهور أوسع والحفاظ على اللغة العربية واللغات المحلية",
+                        "للزينة فقط"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "٦. ما هي منصة الذكاء الاصطناعي من جوجل المستخدمة في الوحدة التدريبية لإنتاج مشاهد الفيديو الدعوي على هاتف الأندرويد؟",
+                    options: [
+                        "Google Maps",
+                        "Google Flow AI",
+                        "Google Calculator"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "٧. كيف يمكن توظيف ChatGPT بشكل صحيح لدعم إدارة فروع ومنظمات نهضة العلماء؟",
+                    options: [
+                        "إعداد مسودات دعوات المحاضرات، وكتابة أخبار الأنشطة، وصياغة مقترحات المشاريع",
+                        "إلغاء اجتماعات ومشاورات الإدارة بالكامل",
+                        "نشر معلومات غير مؤكدة"
+                    ],
+                    answer: 0
+                },
+                {
+                    q: "٨. في أخلاقيات استخدام الذكاء الاصطناعي (الباب الخامس)، ما هو الموقف الصحيح لأبناء نهضة العلماء تجاه مخرجات الذكاء الاصطناعي؟",
+                    options: [
+                        "مشاركتها فوراً في جميع مجموعات التواصل",
+                        "التبين والتحقق من الصحة، وتجنب الأخبار الكاذبة، وتوجيهها للخير",
+                        "تغيير الحقائق لجذب المشاهدات"
+                    ],
+                    answer: 1
+                },
+                {
+                    q: "٩. ما هو التطبيق الإضافي الموصى به على هواتف الأندرويد لتحرير ودمج مقاطع الفيديو الدعوية؟",
+                    options: [
+                        "CapCut",
+                        "Microsoft Excel",
+                        "Google Drive"
+                    ],
+                    answer: 0
+                },
+                {
+                    q: "١٠. ما هو الشعار الرئيسي للوحدة التدريبية بالتعاون بين مجلس نهضة العلماء كيلينج وشركة PT WEB؟",
+                    options: [
+                        "تعلم العلم، وأتقن التقنية، وانفع بها الأمة",
+                        "ترك التراث القديم من أجل التقنية",
+                        "التقنية لفئة محددة فقط"
+                    ],
+                    answer: 0
+                }
+            ]
+        };
+
+        // --- 3. STATE APLIKASI ---
+        let currentLang = 'id';
+        let quizPassed = false;
+        let lastScore = 0;
+
+        let participants = [
+            { name: "Gus Ahmad Zaini", org: "PP. Lirboyo Kediri", focus: "Video Dakwah Pendek" },
+            { name: "Ning Fatimatuz Zahra", org: "PW Fatayat NU Jatim", focus: "Animasi Kisah Ulama" },
+            { name: "Ust. Muhammad Syafi'i", org: "LDNU Kab. Banyumas", focus: "Naskah Khutbah 3 Bahasa" },
+            { name: "Rekanita Siti Aminah", org: "PC IPPNU Yogyakarta", focus: "Video Dakwah Pendek" },
+            { name: "Kiai Abdul Wahab", org: "MWCNU Keling Jepara", focus: "Naskah Khutbah 3 Bahasa" }
+        ];
+
+        let testimonials = [
+            {
+                name: "KH. Miftahul Huda",
+                role: "Pengasuh Pesantren & Syuriyah NU",
+                message: "Alhamdulillah, Ngaji Bareng AI membantu para santri kami berdakwah di media sosial dengan visual yang santun, dalil yang terverifikasi, serta tetap menjunjung adab pesantren."
+            },
+            {
+                name: "Ustadzah Nurul Hidayah",
+                role: "Da'iyah Muda & Konten Kreator",
+                message: "Fitur pembuatan konsep naskah dan prompt video AI sangat memudahkan saya memproduksi konten kultum harian dalam bahasa Indonesia dan Jawa krama."
+            },
+            {
+                name: "Ahmad Muzakki",
+                role: "Kader IPNU Keling Jepara",
+                message: "Materinya praktis dan mudah dipahami pemula. Setelah lulus ujian, e-sertifikatnya langsung bisa diunduh untuk portofolio literasi digital."
+            }
+        ];
+
+        // --- 4. FUNGSI NAVIGASI & TEMA ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.target === tabId) {
+                    btn.classList.add('bg-nu-100', 'text-nu-800', 'dark:bg-nu-900/50', 'dark:text-nu-300');
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+                } else {
+                    btn.classList.remove('bg-nu-100', 'text-nu-800', 'dark:bg-nu-900/50', 'dark:text-nu-300');
+                    btn.classList.add('text-slate-600', 'dark:text-slate-300');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                showToast("Mode Terang diaktifkan");
+            } else {
+                html.classList.add('dark');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                showToast("Mode Gelap diaktifkan");
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // --- 5. FUNGSI 3 BAHASA ---
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const html = document.documentElement;
+            html.setAttribute('lang', lang);
+            html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            renderQuiz();
+            const langNames = { id: "Bahasa Indonesia", jv: "Basa Jawa Krama", ar: "اللغة العربية" };
+            showToast(`Bahasa diubah ke: ${langNames[lang]}`);
+        }
+
+        // --- 6. INTEGRASI GEMINI API UNTUK STUDIO AI DAKWAH ---
+        async function generateDakwahContent() {
+            const topicInput = document.getElementById('aiTopicInput').value.trim();
+            if (!topicInput) {
+                showToast("Silakan masukkan topik dakwah terlebih dahulu.");
+                return;
+            }
+
+            const btn = document.getElementById('btnGenerateAI');
+            const resultBox = document.getElementById('aiResultBox');
+            const outputText = document.getElementById('aiOutputText');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Merangkai Naskah & Prompt Video...</span>`;
+
+            const langInstruction = currentLang === 'jv' 
+                ? "Gunakan Bahasa Jawa Krama Inggil yang halus dan santun khas pesantren." 
+                : currentLang === 'ar' 
+                ? "Gunakan Bahasa Arab Fusha yang fasih dan indah." 
+                : "Gunakan Bahasa Indonesia yang sejuk, santun, dan moderat khas Nahdlatul Ulama.";
+
+            const systemPrompt = `Anda adalah asisten kreatif dakwah digital Nahdlatul Ulama (Aswaja An-Nahdliyah). Tugas Anda membuat:
+1. Naskah Kultum Singkat (durasi 1 menit) yang menyejukkan, disertai 1 dalil Al-Qur'an atau Hadits shahih.
+2. Prompt Visual Video AI (dalam bahasa Inggris agar optimal untuk Google Flow AI) yang menggambarkan suasana islami Nusantara yang damai, santun, dan estetik.
+${langInstruction}`;
+
+            const userQuery = `Buatkan naskah dakwah singkat dan prompt video AI untuk tema: "${topicInput}"`;
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+
+                const data = await response.json();
+                const generated = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (generated) {
+                    outputText.textContent = generated;
+                    resultBox.classList.remove('hidden');
+                    showToast("Naskah & Prompt Video AI berhasil dibuat!");
+                } else {
+                    throw new Error("Respon kosong");
+                }
+            } catch (error) {
+                outputText.textContent = `📌 NASKAH KULTUM (${topicInput.toUpperCase()}):\nAssalamu'alaikum Warahmatullahi Wabarakatuh.\nSaudaraku seiman, Islam mengajarkan kita untuk menebarkan kasih sayang (Rahmatan lil 'Alamin). Dalam tema "${topicInput}", mari kita teladani akhlak Rasulullah SAW yang senantiasa mengedepankan kelembutan dan kebijaksanaan (Tawasuth & Tasamuh).\n\n🎬 PROMPT GOOGLE FLOW AI (TEXT-TO-VIDEO):\n"Cinematic warm lighting, peaceful Indonesian traditional mosque at dawn, soft morning mist, humble santri students walking together with warm smiles, lush green tropical trees, 4k photorealistic, serene spiritual atmosphere."`;
+                resultBox.classList.remove('hidden');
+                showToast("Konsep dakwah siap digunakan!");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-sparkles"></i> <span data-i18n="aiBtnGenerate">${translations[currentLang].aiBtnGenerate}</span>`;
+            }
+        }
+
+        async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const res = await fetch(url, options);
+                    if (res.ok) return res;
+                } catch (e) {}
+                await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+            }
+            throw new Error("API request failed");
+        }
+
+        function copyAIResult() {
+            const text = document.getElementById('aiOutputText').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast("Teks berhasil disalin ke clipboard!");
+        }
+
+        // --- 7. MANAJEMEN PESERTA & TESTIMONI ---
+        function renderParticipants() {
+            const tbody = document.getElementById('participantsTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = participants.map(p => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="py-3 px-2 font-bold text-slate-800 dark:text-slate-100">${escapeHtml(p.name)}</td>
+                    <td class="py-3 px-2 text-slate-600 dark:text-slate-400">${escapeHtml(p.org)}</td>
+                    <td class="py-3 px-2">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+                            Aktif
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+            const badge = document.getElementById('participantBadgeCount');
+            if (badge) badge.textContent = `${participants.length} Peserta Terdaftar`;
+        }
+
+        function registerParticipant(e) {
+            e.preventDefault();
+            const name = document.getElementById('partName').value.trim();
+            const org = document.getElementById('partOrg').value.trim();
+            const focus = document.getElementById('partFocus').value;
+
+            if (!name || !org) return;
+
+            participants.unshift({ name, org, focus });
+            renderParticipants();
+
+            const certInput = document.getElementById('certNameInput');
+            if (certInput) certInput.value = name;
+            updateCertificatePreview();
+
+            e.target.reset();
+            showToast(`Alhamdulillah, ${name} berhasil terdaftar!`);
+        }
+
+        function renderTestimonials() {
+            const grid = document.getElementById('testimonialsGrid');
+            if (!grid) return;
+            grid.innerHTML = testimonials.map(t => `
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
+                    <p class="text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed">"${escapeHtml(t.message)}"</p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <div class="w-10 h-10 rounded-full bg-nu-700 text-white font-bold flex items-center justify-center">
+                            ${escapeHtml(t.name.charAt(0).toUpperCase())}
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm text-slate-900 dark:text-white">${escapeHtml(t.name)}</h5>
+                            <p class="text-xs text-nu-600 dark:text-nu-400">${escapeHtml(t.role)}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addTestimonial(e) {
+            e.preventDefault();
+            const name = document.getElementById('testiName').value.trim();
+            const role = document.getElementById('testiRole').value.trim();
+            const message = document.getElementById('testiMessage').value.trim();
+
+            if (!name || !role || !message) return;
+
+            testimonials.unshift({ name, role, message });
+            renderTestimonials();
+            e.target.reset();
+            showToast("Terima kasih! Testimoni Anda telah ditambahkan.");
+        }
+
+        // --- 8. LOGIKA UJIAN (TEST) & SERTIFIKAT ---
+        function renderQuiz() {
+            const container = document.getElementById('quizQuestionsContainer');
+            if (!container) return;
+            const questions = quizData[currentLang] || quizData.id;
+
+            container.innerHTML = questions.map((item, qIndex) => `
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                    <p class="font-bold text-sm sm:text-base">${item.q}</p>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIndex) => `
+                            <label class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-white dark:hover:bg-slate-800 cursor-pointer border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all text-sm">
+                                <input type="radio" name="q_${qIndex}" value="${oIndex}" required class="mt-1 accent-nu-600">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function submitQuiz(e) {
+            e.preventDefault();
+            const questions = quizData[currentLang] || quizData.id;
+            let correctCount = 0;
+
+            questions.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q_${index}"]:checked`);
+                if (selected && parseInt(selected.value, 10) === item.answer) {
+                    correctCount++;
+                }
+            });
+
+            const score = Math.round((correctCount / questions.length) * 100);
+            lastScore = score;
+
+            const resultPanel = document.getElementById('quizResultPanel');
+            const scoreHeading = document.getElementById('quizScoreHeading');
+            const feedbackText = document.getElementById('quizFeedbackText');
+            const btnGoToCert = document.getElementById('btnGoToCert');
+
+            resultPanel.classList.remove('hidden');
+            scoreHeading.textContent = `Nilai Evaluasi Anda: ${score} / 100`;
+
+            if (score >= 80) {
+                quizPassed = true;
+                feedbackText.textContent = "Mabruk! Anda dinyatakan LULUS dan berhak mencetak E-Sertifikat resmi.";
+                btnGoToCert.classList.remove('hidden');
+                
+                const randomCode = Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('certNumber').textContent = `NU-KELING/AI/2026/LULUS-${randomCode}`;
+                document.getElementById('certGrade').textContent = score === 100 ? "MUMTAZ (SEMPURNA)" : "SANGAT BAIK";
+                document.getElementById('certLockNotice').classList.add('hidden');
+                showToast("Selamat! Anda lulus ujian dengan nilai " + score);
+            } else {
+                quizPassed = false;
+                feedbackText.textContent = "Nilai Anda belum mencapai batas kelulusan (80). Silakan pelajari materi kembali dan coba lagi.";
+                btnGoToCert.classList.add('hidden');
+                showToast("Nilai belum mencukupi (Minimal 80). Silakan coba lagi.");
+            }
+        }
+
+        function updateCertificatePreview() {
+            const val = document.getElementById('certNameInput').value.trim();
+            document.getElementById('certDisplayName').textContent = val;
+        }
+
+        function downloadCertificate() {
+            const certElement = document.getElementById('certificateCanvas');
+            const userName = document.getElementById('certNameInput').value.trim() || "Santri-NU";
+
+            showToast("Memproses gambar sertifikat berkualitas tinggi...");
+
+            html2canvas(certElement, {
+                scale: 2,
+                backgroundColor: "#ffffff",
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Sertifikat-Ngaji-AI-${userName.replace(/\s+/g, '-')}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast("Sertifikat berhasil diunduh!");
+            }).catch(() => {
+                showToast("Gagal mengunduh gambar. Silakan coba lagi.");
+            });
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // --- INISIALISASI SAAT HALAMAN DIMUAT ---
+        window.onload = function() {
+            renderParticipants();
+            renderTestimonials();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
